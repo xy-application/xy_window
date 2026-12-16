@@ -4,8 +4,8 @@
   "group": "Window",
   "actions": {
     "ActiveWindow": {
-      "display_name": "Activate Window (ActiveWindow)",
-      "description": "Bring target window to foreground and set as active state"
+      "display_name": "Activate & Position Window (ActiveWindow)",
+      "description": "Bring target window to foreground focus or adjust its Z-Order layer position (TopMost, Top, Bottom)"
     },
     "CloseWindow": {
       "display_name": "Close Window (CloseWindow)",
@@ -13,11 +13,11 @@
     },
     "EnumWindows": {
       "display_name": "Enumerate All Windows (EnumWindows)",
-      "description": "Traverse system visible/top-level windows and return handle list"
+      "description": "Enumerate matching window list (Wnds) filtered by title, class name, or process name (use FindWindow for single target)"
     },
     "FindWindow": {
       "display_name": "Find Window (FindWindow)",
-      "description": "Search window handle by title, class name, or process name"
+      "description": "Instantly search window handle by title, class name, or process name (snapshot query; for waiting window use WaitWindow)"
     },
     "FlashWindow": {
       "display_name": "Flash Window (FlashWindow)",
@@ -25,7 +25,7 @@
     },
     "GetWindowCaption": {
       "display_name": "Get Window Title (GetWindowCaption)",
-      "description": "Retrieve current title bar text of specified target window"
+      "description": "Lightweight atomic read of target window title bar text without extra metadata overhead"
     },
     "SetWindowCaption": {
       "display_name": "Set Window Title (SetWindowCaption)",
@@ -33,19 +33,19 @@
     },
     "GetWindowInfo": {
       "display_name": "Get Window Information (GetWindowInfo)",
-      "description": "Query and return complete window metadata including handle, title, class, PID, process name, bounds, and state"
+      "description": "Query comprehensive window metadata including handle, title, class, PID, process name, bounds, and state"
+    },
+    "GetWindowAnchorPoint": {
+      "display_name": "Get Window Anchor Point (GetWindowAnchorPoint)",
+      "description": "Quickly retrieve screen coordinates for window center, top-left, top-right, or custom offset"
     },
     "GetWindowPoint": {
-      "display_name": "Get Window Relative Point (GetWindowPoint)",
-      "description": "Calculate absolute screen pixel coordinates relative to window anchor orientation and offset"
+      "display_name": "Get Window Anchor Point (GetWindowAnchorPoint)",
+      "description": "Quickly retrieve screen coordinates for window center, top-left, top-right, or custom offset"
     },
-    "IsWindowExists": {
-      "display_name": "Check If Window Exists (IsWindowExists)",
-      "description": "Lightweight check if specified window exists in the operating system"
-    },
-    "IsWindowVisible": {
-      "display_name": "Check If Window Is Visible (IsWindowVisible)",
-      "description": "Lightweight check if specified window is currently visible on screen"
+    "CheckWindowState": {
+      "display_name": "Check Window State (CheckWindowState)",
+      "description": "Lightweight check for window state flags including existence, visibility, minimization, maximization, and focus"
     },
     "MessageBox": {
       "display_name": "Show Message Box (MessageBox)",
@@ -63,17 +63,13 @@
       "display_name": "Set Window State (SetWindowState)",
       "description": "Control window show, hide, maximize, minimize, or restore state"
     },
-    "SetWindowZOrder": {
-      "display_name": "Set Window Z-Order (SetWindowZOrder)",
-      "description": "Pin window to TopMost display level, remove pin state, or adjust Z-order"
+    "GetWindowAncestor": {
+      "display_name": "Get Window Ancestor (GetWindowAncestor)",
+      "description": "Query parent, root, or owner window object (Wnd) for specified child window"
     },
     "WaitWindow": {
       "display_name": "Wait Window State (WaitWindow)",
       "description": "Wait until target window appears, disappears, or becomes active foreground"
-    },
-    "WindowAncestor": {
-      "display_name": "Get Parent/Ancestor Window (WindowAncestor)",
-      "description": "Retrieve parent or root owner window for target child window"
     }
   }
 }

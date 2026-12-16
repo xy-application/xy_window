@@ -39,14 +39,6 @@
       "display_name": "ウィンドウ相対座標を取得 (GetWindowPoint)",
       "description": "アンカー（TopLeft、Centerなど）とオフセットから絶対画面座標を計算"
     },
-    "IsWindowExists": {
-      "display_name": "ウィンドウの存在確認 (IsWindowExists)",
-      "description": "指定したウィンドウが現在存在するか判定（true/falseを返す）"
-    },
-    "IsWindowVisible": {
-      "display_name": "ウィンドウの可視性確認 (IsWindowVisible)",
-      "description": "指定したウィンドウが現在画面上に表示されているか確認"
-    },
     "MessageBox": {
       "display_name": "メッセージボックス表示 (MessageBox)",
       "description": "画面にカスタムメッセージダイアログを表示"

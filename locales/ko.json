@@ -39,14 +39,6 @@
       "display_name": "창 상대 좌표 가져오기 (GetWindowPoint)",
       "description": "창 앵커(TopLeft, Center 등) 및 픽셀 오프셋을 기반으로 절대 화면 좌표 계산"
     },
-    "IsWindowExists": {
-      "display_name": "창 존재 여부 확인 (IsWindowExists)",
-      "description": "지정된 창이 현재 시스템에 존재하는지 확인 (true/false 반환)"
-    },
-    "IsWindowVisible": {
-      "display_name": "창 표시 여부 확인 (IsWindowVisible)",
-      "description": "지정된 창이 현재 화면에 표시되는지 확인"
-    },
     "MessageBox": {
       "display_name": "메시지 상자 표시 (MessageBox)",
       "description": "화면에 사용자 지정 메시지 대화 상자 표시"

@@ -21,6 +21,10 @@
   * 类型: `string`
   * 默认值: `""`
   * 描述: 目标窗口类名。
+* **进程名称 (`process_name`)**
+  * 类型: `string`
+  * 默认值: `""`
+  * 描述: 目标可执行进程名称（如 notepad.exe）。
 * **目标状态 (`state`)**
   * 类型: `string`
   * 默认值: `"Appears"`
@@ -47,6 +51,7 @@
     "parent_window": "",
     "caption": "*记事本*",
     "window_class": "",
+    "process_name": "",
     "state": "Appears",
     "timeout_ms": 30000,
     "throw_on_timeout": 1

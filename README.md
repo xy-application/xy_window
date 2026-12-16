@@ -1,6 +1,6 @@
 # 🪟 官方窗口管理与枚举控制套件 (Native Window Management Suite)
 
-[![Plugin Version](https://img.shields.io/badge/version-0.53.0-blue.svg)](manifest.json)
+[![Plugin Version](https://img.shields.io/badge/version-0.56.0-blue.svg)](manifest.json)
 [![Group](https://img.shields.io/badge/group-Window-blue.svg)](#)
 [![Platform](https://img.shields.io/badge/platform-All-green.svg)](#)
 [![License](https://img.shields.io/badge/license-Freeware-brightgreen.svg)](#)
@@ -36,6 +36,7 @@
 | 动作标识 (Tag) | 功能名称 | 描述 | 输出类型 |
 | :--- | :--- | :--- | :--- |
 | `FindWindow` | 查找窗口 | 根据类名或标题关键字精确/模糊查找并返回窗口句柄（支持右键快速选择 Desktop / Foreground） | `Wnd` |
+| `CheckWindowState` | 检查窗口状态 | 轻量级检查指定窗口是否存在、可见、最小化、最大化与前台激活状态 | `bool` |
 | `EnumWindows` | 枚举所有窗口 | 遍历系统所有窗口，支持 `visible`、`top_level` 与 `all` 规则过滤 | `Array` |
 | `ActiveWindow` | 激活窗口 | 将指定窗口激活并置于前台获得焦点 | `Wnd` |
 | `CloseWindow` | 关闭窗口 | 向指定窗口发送 `WM_CLOSE` 关闭信号 | `bool` |

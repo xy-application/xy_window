@@ -1,214 +1,41 @@
 {
   "plugin_id": "xy_window",
   "name": "桌面窗口管理 (Desktop Window Management)",
-  "version": "0.53.0",
+  "version": "0.56.0",
   "group": "Window",
   "group_icon": "🪟",
-  "description": "提供桌面软件窗口的查找、激活置顶、显隐缩放、坐标与尺寸调整、标题获取及窗口树关系遍历等生命周期控制功能。",
+  "description": "提供桌面软件窗口的查找与等待、状态与几何、属性与探测以及生命周期控制等全方位原生窗口自动化能力。",
   "actions": [
     {
-      "tag": "ActiveWindow",
-      "display_name": "激活窗口 (ActiveWindow)",
-      "icon": "🪟",
-      "platforms": "Windows",
-      "description": "将指定的软件窗口置顶并激活到最前面",
-      "keywords": [
-        "window",
-        "active",
-        "foreground",
-        "激活窗口"
-      ],
-      "fields": [
-        {
-          "name": "window",
-          "display_name": "目标窗口",
-          "intrinsic_type": "Wnd",
-          "required": true,
-          "group": "窗口目标",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [
-            "Foreground",
-            "Desktop"
-          ],
-          "description": "窗口句柄或标题匹配表达式 (变量名: window)"
-        },
-        {
-          "name": "timeout_ms",
-          "display_name": "超时时间 (毫秒)",
-          "intrinsic_type": "Integer",
-          "group": "超时设置",
-          "is_advanced": true,
-          "default_type": "number",
-          "default_value": "5000",
-          "presets": [
-            "0",
-            "3000",
-            "5000",
-            "10000"
-          ],
-          "description": "查找或激活目标窗口的最长等待超时时间（毫秒，0 表示立即尝试） (变量名: timeout_ms)"
-        }
-      ],
-      "output_type": "wnd"
-    },
-    {
-      "tag": "CloseWindow",
-      "display_name": "关闭窗口 (CloseWindow)",
-      "icon": "❌",
-      "platforms": "Windows",
-      "description": "向指定的软件或弹窗发送关闭指令",
-      "keywords": [
-        "window",
-        "close",
-        "destroy",
-        "关闭窗口"
-      ],
-      "fields": [
-        {
-          "name": "window",
-          "display_name": "目标窗口",
-          "intrinsic_type": "Wnd",
-          "required": true,
-          "group": "窗口目标",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [
-            "Foreground",
-            "Desktop"
-          ],
-          "description": "窗口句柄或标题匹配表达式 (变量名: window)"
-        },
-        {
-          "name": "timeout_ms",
-          "display_name": "超时时间 (毫秒)",
-          "intrinsic_type": "Integer",
-          "group": "超时与强制",
-          "is_advanced": true,
-          "default_type": "number",
-          "default_value": "5000",
-          "presets": [
-            "0",
-            "3000",
-            "5000",
-            "10000"
-          ],
-          "description": "等待目标窗口响应关闭指令的最长超时时间（毫秒，0 表示立即发送） (变量名: timeout_ms)"
-        },
-        {
-          "name": "force_kill",
-          "display_name": "超时强制关闭进程",
-          "intrinsic_type": "Boolean",
-          "group": "超时与强制",
-          "is_advanced": true,
-          "default_type": "boolean",
-          "default_value": "false",
-          "presets": [
-            "true",
-            "false"
-          ],
-          "description": "优雅关闭超时或目标窗口无响应时是否强制终止所属进程 (变量名: force_kill)"
-        }
-      ],
-      "output_type": "bool"
-    },
-    {
-      "tag": "EnumWindows",
-      "display_name": "枚举所有窗口 (EnumWindows)",
-      "icon": "📑",
-      "platforms": "Windows",
-      "description": "获取电脑当前打开的所有窗口列表与标题信息",
-      "keywords": [
-        "window",
-        "enum",
-        "list",
-        "枚举窗口"
-      ],
-      "fields": [
-        {
-          "name": "parent_window",
-          "display_name": "父窗口",
-          "intrinsic_type": "Wnd",
-          "group": "作用域",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [
-            "Desktop",
-            "Foreground"
-          ],
-          "description": "父窗口对象或句柄，留空时枚举所有顶层窗口 (变量名: parent_window)"
-        },
-        {
-          "name": "filter_by_title",
-          "display_name": "标题过滤规则",
-          "intrinsic_type": "String",
-          "group": "过滤条件",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "根据窗口标题过滤（支持通配符），留空不进行过滤 (变量名: filter_by_title)"
-        },
-        {
-          "name": "filter_by_name",
-          "display_name": "进程/类名过滤",
-          "intrinsic_type": "String",
-          "group": "过滤条件",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "根据窗口类名或进程名过滤（支持通配符），留空不进行过滤 (变量名: filter_by_name)"
-        },
-        {
-          "name": "visible",
-          "display_name": "可见性筛选",
-          "intrinsic_type": "Enum",
-          "group": "筛选与排序",
-          "default_type": "string",
-          "default_value": "all",
-          "presets": [
-            "all",
-            "visible",
-            "hidden"
-          ],
-          "description": "窗口可见性筛选条件: all (全部窗口), visible (仅可见窗口), hidden (仅隐藏窗口) (变量名: visible)"
-        },
-        {
-          "name": "sort_direction",
-          "display_name": "排序规则",
-          "intrinsic_type": "Enum",
-          "group": "筛选与排序",
-          "default_type": "string",
-          "default_value": "Z",
-          "presets": [
-            "Z",
-            "XY",
-            "YX"
-          ],
-          "description": "排序规则：Z (Z-Order顺序), XY (先横后纵), YX (先纵后横) (变量名: sort_direction)"
-        }
-      ],
-      "output_type": "array"
-    },
-    {
       "tag": "FindWindow",
-      "display_name": "查找窗口 (FindWindow)",
+      "display_name": "查找窗口",
       "icon": "🔍",
       "platforms": "Windows",
-      "description": "根据窗口标题文字或软件名称查找目标窗口",
+      "description": "根据窗口标题文字或软件名称查找目标窗口（即时快照探测；若需等待尚未启动或显示的窗口就绪，请使用 WaitWindow）",
       "keywords": [
         "window",
         "find",
         "search",
-        "查找窗口"
+        "查找窗口",
+        "寻找窗口",
+        "定位窗口",
+        "捕获窗口",
+        "窗口句柄",
+        "查找记事本窗口",
+        "FindWindow",
+        "find_window",
+        "get_window",
+        "find window",
+        "search window"
       ],
       "fields": [
         {
           "name": "caption",
           "display_name": "窗口标题",
           "intrinsic_type": "String",
-          "required": true,
+          "required": false,
           "group": "匹配条件",
-          "default_type": "string",
+          "default_type": "String",
           "default_value": "",
           "presets": [
             "Desktop",
@@ -221,7 +48,7 @@
           "display_name": "父窗口",
           "intrinsic_type": "Wnd",
           "group": "作用域",
-          "default_type": "string",
+          "default_type": "Wnd",
           "default_value": "",
           "presets": [
             "Desktop",
@@ -234,7 +61,7 @@
           "display_name": "窗口类名",
           "intrinsic_type": "String",
           "group": "匹配条件",
-          "default_type": "string",
+          "default_type": "String",
           "default_value": "",
           "presets": [],
           "description": "目标窗口类名（如 Notepad, Chrome_WidgetWin_1 等） (变量名: window_class)"
@@ -244,7 +71,7 @@
           "display_name": "进程名称",
           "intrinsic_type": "String",
           "group": "匹配条件",
-          "default_type": "string",
+          "default_type": "String",
           "default_value": "",
           "presets": [],
           "description": "目标可执行进程名称（如 notepad.exe, msedge.exe 等） (变量名: process_name)"
@@ -253,37 +80,39 @@
           "name": "match_mode",
           "display_name": "匹配模式",
           "intrinsic_type": "Enum",
+          "enum_type": "WindowMatchMode",
           "group": "匹配模式",
-          "default_type": "string",
-          "default_value": "wildcard",
+          "default_type": "Enum",
+          "default_value": "Wildcard",
           "presets": [
-            "wildcard",
-            "exact",
-            "contains",
-            "regex"
+            "Wildcard",
+            "Exact",
+            "Contains",
+            "Regex"
           ],
-          "description": "匹配模式：wildcard (通配符匹配), exact (精确完全匹配), contains (文本包含匹配), regex (正则表达式) (变量名: match_mode)"
+          "description": "匹配模式：Wildcard (通配符匹配), Exact (精确完全匹配), Contains (文本包含匹配), Regex (正则表达式) (变量名: match_mode)"
         },
         {
           "name": "visible",
           "display_name": "可见性筛选",
           "intrinsic_type": "Enum",
+          "enum_type": "WindowVisibilityScope",
           "group": "筛选模式",
-          "default_type": "string",
-          "default_value": "all",
+          "default_type": "Enum",
+          "default_value": "Visible",
           "presets": [
-            "all",
-            "visible",
-            "hidden"
+            "Visible",
+            "All",
+            "Hidden"
           ],
-          "description": "可见性筛选条件: all (检索全部窗口), visible (仅可见窗口), hidden (仅隐藏窗口) (变量名: visible)"
+          "description": "可见性筛选条件: Visible (仅可见窗口，默认), All (检索全部窗口), Hidden (仅隐藏窗口) (变量名: visible)"
         },
         {
           "name": "index",
           "display_name": "匹配索引",
           "intrinsic_type": "Integer",
           "group": "多实例检索",
-          "default_type": "number",
+          "default_type": "Number",
           "default_value": "0",
           "presets": [
             "0",
@@ -291,721 +120,62 @@
             "1"
           ],
           "description": "匹配多实例时的索引：0 表示首个匹配，-1 表示最后一个 (变量名: index)"
-        },
-        {
-          "name": "timeout_ms",
-          "display_name": "超时时间 (毫秒)",
-          "intrinsic_type": "Integer",
-          "group": "超时设置",
-          "is_advanced": true,
-          "default_type": "number",
-          "default_value": "5000",
-          "presets": [
-            "0",
-            "3000",
-            "5000",
-            "10000"
-          ],
-          "description": "查找目标窗口的最长等待超时时间（毫秒，0 表示立即尝试） (变量名: timeout_ms)"
         }
       ],
-      "output_type": "wnd"
-    },
-    {
-      "tag": "FlashWindow",
-      "display_name": "闪烁窗口提示 (FlashWindow)",
-      "icon": "✨",
-      "platforms": "Windows",
-      "description": "使指定窗口在任务栏上高亮闪烁提示 (仅 Windows 平台支持)",
-      "keywords": [
-        "window",
-        "flash",
-        "highlight",
-        "闪烁窗口"
-      ],
-      "fields": [
+      "output_type": "wnd",
+      "output_variables": [
         {
-          "name": "window",
-          "display_name": "目标窗口",
-          "intrinsic_type": "Wnd",
-          "required": true,
-          "group": "窗口目标",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [
-            "Foreground",
-            "Desktop"
-          ],
-          "description": "目标窗口对象、标题或窗口句柄 (变量名: window)"
+          "name": "last_window_status",
+          "type": "boolean",
+          "description": "是否成功找到目标窗口 (true/false)"
         },
         {
-          "name": "mode",
-          "display_name": "闪烁模式",
-          "intrinsic_type": "Enum",
-          "group": "闪烁效果",
-          "default_type": "string",
-          "default_value": "Highlight",
-          "presets": [
-            "Highlight",
-            "Taskbar",
-            "Both"
-          ],
-          "description": "闪烁模式：屏幕边框高亮、任务栏图标闪烁或二者同时执行 (变量名: mode)"
-        },
-        {
-          "name": "color",
-          "display_name": "边框高亮颜色",
-          "intrinsic_type": "Enum",
-          "group": "闪烁效果",
-          "default_type": "string",
-          "default_value": "#FF3B30",
-          "presets": [
-            "#FF3B30",
-            "#FF9500",
-            "#007AFF",
-            "#34C759"
-          ],
-          "description": "高亮边框颜色 (Hex 格式颜色代码) (变量名: color)"
-        },
-        {
-          "name": "count",
-          "display_name": "闪烁次数",
-          "intrinsic_type": "Integer",
-          "group": "时长与次数",
-          "default_type": "number",
-          "default_value": "3",
-          "presets": [
-            "1",
-            "3",
-            "5"
-          ],
-          "description": "闪烁或高亮脉冲次数 (变量名: count)"
-        },
-        {
-          "name": "duration",
-          "display_name": "持续时间 (ms)",
-          "intrinsic_type": "Integer",
-          "group": "时长与次数",
-          "default_type": "number",
-          "default_value": "1000",
-          "presets": [
-            "500",
-            "1000",
-            "2000"
-          ],
-          "description": "高亮或闪烁的总持续时间（毫秒） (变量名: duration)"
+          "name": "last_window_hwnd",
+          "type": "integer",
+          "description": "找到的目标窗口句柄 (HWND)"
         }
       ],
-      "output_type": "bool"
-    },
-    {
-      "tag": "IsWindowExists",
-      "display_name": "判断窗口是否存在 (IsWindowExists)",
-      "icon": "❓",
-      "platforms": "Windows",
-      "description": "轻量级判断指定窗口当前是否存在于系统中，快速返回 true 或 false，绝不抛出系统异常",
-      "keywords": [
-        "window",
-        "exists",
-        "is_window",
-        "判断窗口是否存在"
-      ],
-      "fields": [
-        {
-          "name": "window",
-          "display_name": "目标窗口",
-          "intrinsic_type": "Wnd",
-          "required": true,
-          "group": "窗口目标",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [
-            "Foreground",
-            "Desktop"
-          ],
-          "description": "目标窗口对象或句柄 (变量名: window)"
-        }
-      ],
-      "output_type": "bool"
-    },
-    {
-      "tag": "IsWindowVisible",
-      "display_name": "判断窗口是否可见 (IsWindowVisible)",
-      "icon": "👁️",
-      "platforms": "Windows",
-      "description": "轻量级判断指定窗口在操作系统中当前是否处于显示/可见状态",
-      "keywords": [
-        "window",
-        "visible",
-        "is_visible",
-        "判断窗口是否可见"
-      ],
-      "fields": [
-        {
-          "name": "window",
-          "display_name": "目标窗口",
-          "intrinsic_type": "Wnd",
-          "required": true,
-          "group": "窗口目标",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [
-            "Foreground",
-            "Desktop"
-          ],
-          "description": "目标窗口对象或句柄 (变量名: window)"
-        }
-      ],
-      "output_type": "bool"
-    },
-    {
-      "tag": "MessageBox",
-      "display_name": "弹出提示消息框 (MessageBox)",
-      "icon": "💬",
-      "platforms": "All",
-      "description": "在屏幕上弹出一个提示对话框，显示自定义消息内容",
-      "keywords": [
-        "window",
-        "message",
-        "box",
-        "alert",
-        "消息框",
-        "弹窗"
-      ],
-      "fields": [
-        {
-          "name": "caption",
-          "display_name": "弹窗标题",
-          "intrinsic_type": "String",
-          "required": true,
-          "group": "弹窗内容",
-          "default_type": "string",
-          "default_value": "提示",
-          "presets": [
-            "提示",
-            "警告",
-            "确认"
-          ],
-          "description": "对话框标题栏文本 (变量名: caption)"
-        },
-        {
-          "name": "text",
-          "display_name": "提示内容",
-          "intrinsic_type": "String",
-          "required": true,
-          "group": "弹窗内容",
-          "default_type": "string",
-          "default_value": "操作完成",
-          "presets": [],
-          "description": "对话框消息正文内容，支持多行文本 (变量名: text)"
-        },
-        {
-          "name": "button_type",
-          "display_name": "按钮组合",
-          "intrinsic_type": "Enum",
-          "group": "按钮样式",
-          "default_type": "string",
-          "default_value": "OK",
-          "presets": [
-            "OK",
-            "OKCANCEL",
-            "ABORTRETRYIGNORE",
-            "YESNOCANCEL",
-            "YESNO",
-            "RETRYCANCEL"
-          ],
-          "description": "按钮组合样式 (变量名: button_type)"
-        }
-      ],
-      "output_type": "number"
-    },
-    {
-      "tag": "SetWindowZOrder",
-      "display_name": "设置窗口层级 (SetWindowZOrder)",
-      "icon": "📐",
-      "platforms": "Windows",
-      "description": "独立控制指定窗口的 Z-Order 层级关系（置顶 TopMost、取消置顶 NoTopMost、移到顶层 Top、移到底层 Bottom，仅 Windows 支持）",
-      "keywords": [
-        "window",
-        "zorder",
-        "topmost",
-        "bottom",
-        "窗口层级"
-      ],
-      "fields": [
-        {
-          "name": "window",
-          "display_name": "目标窗口",
-          "intrinsic_type": "Wnd",
-          "required": true,
-          "group": "窗口目标",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [
-            "Foreground",
-            "Desktop"
-          ],
-          "description": "目标窗口句柄或特征 (变量名: window)"
-        },
-        {
-          "name": "order",
-          "display_name": "层级操作",
-          "intrinsic_type": "Enum",
-          "required": true,
-          "group": "层级控制",
-          "default_type": "string",
-          "default_value": "TopMost",
-          "presets": [
-            "TopMost",
-            "NoTopMost",
-            "Top",
-            "Bottom"
-          ],
-          "description": "Z-Order 操作 (变量名: order)"
-        }
-      ],
-      "output_type": "bool"
-    },
-    {
-      "tag": "WindowAncestor",
-      "display_name": "获取父级/祖先窗口 (WindowAncestor)",
-      "icon": "🌳",
-      "platforms": "Windows",
-      "description": "获取当前子窗口所属的上层父窗口或主程序窗口",
-      "keywords": [
-        "window",
-        "ancestor",
-        "parent",
-        "root",
-        "父窗口"
-      ],
-      "fields": [
-        {
-          "name": "window",
-          "display_name": "子窗口对象",
-          "intrinsic_type": "Wnd",
-          "required": true,
-          "group": "窗口目标",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [
-            "Foreground",
-            "Desktop"
-          ],
-          "description": "目标子窗口 (变量名: window)"
-        },
-        {
-          "name": "ancestor",
-          "display_name": "关系类型",
-          "intrinsic_type": "Enum",
-          "required": true,
-          "group": "关系类型",
-          "default_type": "string",
-          "default_value": "Parent",
-          "presets": [
-            "Parent",
-            "Root",
-            "RootOwner"
-          ],
-          "description": "祖先层级类型 (变量名: ancestor)"
-        }
-      ],
-      "output_type": "wnd"
-    },
-    {
-      "tag": "GetWindowCaption",
-      "display_name": "获取窗口标题 (GetWindowCaption)",
-      "icon": "🏷️",
-      "platforms": "Windows",
-      "description": "读取指定窗口的当前标题栏文本内容",
-      "keywords": [
-        "window",
-        "caption",
-        "title",
-        "窗口标题"
-      ],
-      "fields": [
-        {
-          "name": "window",
-          "display_name": "目标窗口",
-          "intrinsic_type": "Wnd",
-          "required": true,
-          "group": "窗口目标",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [
-            "Foreground",
-            "Desktop"
-          ],
-          "description": "目标窗口 (变量名: window)"
-        }
-      ],
-      "output_type": "string"
-    },
-    {
-      "tag": "SetWindowCaption",
-      "display_name": "设置窗口标题 (SetWindowCaption)",
-      "icon": "✏️",
-      "platforms": "Windows",
-      "description": "将指定窗口的标题栏更新修改为新文本内容",
-      "keywords": [
-        "window",
-        "caption",
-        "title",
-        "设置标题"
-      ],
-      "fields": [
-        {
-          "name": "window",
-          "display_name": "目标窗口",
-          "intrinsic_type": "Wnd",
-          "required": true,
-          "group": "窗口目标",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [
-            "Foreground",
-            "Desktop"
-          ],
-          "description": "目标窗口 (变量名: window)"
-        },
-        {
-          "name": "caption",
-          "display_name": "新标题",
-          "intrinsic_type": "String",
-          "required": true,
-          "group": "标题文本",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "要设置的窗口新标题文本 (变量名: caption)"
-        }
-      ],
-      "output_type": "bool"
-    },
-    {
-      "tag": "GetWindowPoint",
-      "display_name": "获取窗口相对坐标 (GetWindowPoint)",
-      "icon": "📍",
-      "platforms": "Windows",
-      "description": "根据窗口锚点 (如 TopLeft、Center) 及像素偏移量计算相对窗口的屏幕物理坐标（提示：X/Y 坐标使用多显示器屏幕绝对逻辑像素，兼容高 DPI 缩放自适应）",
-      "keywords": [
-        "window",
-        "point",
-        "anchor",
-        "relative",
-        "窗口坐标"
-      ],
-      "fields": [
-        {
-          "name": "window",
-          "display_name": "目标窗口",
-          "intrinsic_type": "Wnd",
-          "required": true,
-          "group": "窗口目标",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [
-            "Foreground",
-            "Desktop"
-          ],
-          "description": "目标窗口 (变量名: window)"
-        },
-        {
-          "name": "relative",
-          "display_name": "相对锚点方位",
-          "intrinsic_type": "Enum",
-          "required": true,
-          "group": "锚点与偏移",
-          "default_type": "string",
-          "default_value": "TopLeft",
-          "presets": [
-            "TopLeft",
-            "TopRight",
-            "BottomLeft",
-            "BottomRight",
-            "Center"
-          ],
-          "description": "基准锚点 (变量名: relative)"
-        },
-        {
-          "name": "offset_x",
-          "display_name": "X 坐标偏移",
-          "intrinsic_type": "Integer",
-          "group": "锚点与偏移",
-          "default_type": "number",
-          "default_value": "0",
-          "presets": [
-            "0",
-            "10",
-            "-10",
-            "100"
-          ],
-          "description": "相对锚点 X 轴偏移量（像素） (变量名: offset_x)"
-        },
-        {
-          "name": "offset_y",
-          "display_name": "Y 坐标偏移",
-          "intrinsic_type": "Integer",
-          "group": "锚点与偏移",
-          "default_type": "number",
-          "default_value": "0",
-          "presets": [
-            "0",
-            "10",
-            "-10",
-            "100"
-          ],
-          "description": "相对锚点 Y 轴偏移量（像素） (变量名: offset_y)"
-        }
-      ],
-      "output_type": "point"
-    },
-    {
-      "tag": "SetWindowState",
-      "display_name": "设置窗口形态与显隐 (SetWindowState)",
-      "icon": "👁️",
-      "platforms": "Windows",
-      "description": "统一控制指定窗口的显隐与形态（显示 Show、隐藏 Hide、最大化 Maximize、最小化 Minimize、还原 Restore）",
-      "keywords": [
-        "window",
-        "state",
-        "visible",
-        "show",
-        "hide",
-        "maximize",
-        "minimize",
-        "窗口形态"
-      ],
-      "fields": [
-        {
-          "name": "window",
-          "display_name": "目标窗口",
-          "intrinsic_type": "Wnd",
-          "required": true,
-          "group": "窗口目标",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [
-            "Foreground",
-            "Desktop"
-          ],
-          "description": "目标窗口 (变量名: window)"
-        },
-        {
-          "name": "state",
-          "display_name": "显隐状态操作",
-          "intrinsic_type": "Enum",
-          "required": true,
-          "group": "状态操作",
-          "default_type": "string",
-          "default_value": "Show",
-          "presets": [
-            "Show",
-            "Hide",
-            "Maximize",
-            "Minimize",
-            "Restore"
-          ],
-          "description": "显隐控制选项 (变量名: state)"
-        }
-      ],
-      "output_type": "bool"
-    },
-    {
-      "tag": "NotifyMessage",
-      "display_name": "消息通知 (NotifyMessage)",
-      "icon": "🔔",
-      "platforms": "All",
-      "description": "在操作系统桌面弹出原生 Toast 气泡消息通知",
-      "keywords": [
-        "window",
-        "notify",
-        "notification",
-        "toast",
-        "message",
-        "消息通知",
-        "气泡通知"
-      ],
-      "fields": [
-        {
-          "name": "title",
-          "display_name": "通知标题",
-          "intrinsic_type": "String",
-          "required": true,
-          "group": "通知内容",
-          "default_type": "string",
-          "default_value": "任务通知",
-          "presets": [
-            "提示",
-            "警告",
-            "执行完成"
-          ],
-          "description": "通知对话框的标题内容 (变量名: title)"
-        },
-        {
-          "name": "body",
-          "display_name": "通知内容",
-          "intrinsic_type": "String",
-          "required": true,
-          "group": "通知内容",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "通知的主体详细说明文字 (变量名: body)"
-        },
-        {
-          "name": "app_name",
-          "display_name": "应用名称",
-          "intrinsic_type": "String",
-          "group": "样式与图示",
-          "default_type": "string",
-          "default_value": "小友+",
-          "presets": [
-            "小友+"
-          ],
-          "description": "来源应用标识名称 (变量名: app_name)"
-        },
-        {
-          "name": "icon",
-          "display_name": "通知图标",
-          "intrinsic_type": "String",
-          "group": "样式与图示",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [
-            "info",
-            "warning",
-            "error"
-          ],
-          "description": "预设图标名称或本地图片路径 (变量名: icon)"
-        },
-        {
-          "name": "timeout",
-          "display_name": "停留时长(毫秒)",
-          "intrinsic_type": "Integer",
-          "group": "停留时长",
-          "default_type": "number",
-          "default_value": "5000",
-          "presets": [
-            "3000",
-            "5000",
-            "10000",
-            "0"
-          ],
-          "description": "通知展示持续时间，0 表示常驻通知中心 (变量名: timeout)"
-        },
-        {
-          "name": "sound",
-          "display_name": "提示音",
-          "intrinsic_type": "Enum",
-          "group": "样式与图示",
-          "default_type": "string",
-          "default_value": "default",
-          "presets": [
-            "default",
-            "silent"
-          ],
-          "description": "通知声音设置（default 默认音效，silent 静音） (变量名: sound)"
-        }
-      ],
-      "output_type": "bool"
-    },
-    {
-      "tag": "SetWindowGeometry",
-      "display_name": "设置窗口位置与尺寸 (SetWindowGeometry)",
-      "icon": "📐",
-      "platforms": "Windows",
-      "description": "主推荐位置尺寸设置原子：一次性设置窗口位置 (X, Y) 与尺寸 (Width, Height)，传入 -1 表示保持对应维度不变（提示：X/Y 坐标使用多显示器屏幕绝对逻辑像素，兼容高 DPI 缩放自适应）",
-      "keywords": [
-        "window",
-        "geometry",
-        "bounds",
-        "move",
-        "resize",
-        "窗口位置与尺寸"
-      ],
-      "fields": [
-        {
-          "name": "window",
-          "display_name": "目标窗口",
-          "intrinsic_type": "Wnd",
-          "required": true,
-          "group": "窗口目标",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [
-            "Foreground",
-            "Desktop"
-          ],
-          "description": "目标窗口对象或句柄 (变量名: window)"
-        },
-        {
-          "name": "x",
-          "display_name": "X 坐标",
-          "intrinsic_type": "Integer",
-          "group": "位置与尺寸",
-          "default_type": "number",
-          "default_value": "-1",
-          "presets": [
-            "-1",
-            "0",
-            "100",
-            "500"
-          ],
-          "description": "目标屏幕 X 坐标 (-1 表示保持不变，使用绝对屏幕逻辑像素) (变量名: x)"
-        },
-        {
-          "name": "y",
-          "display_name": "Y 坐标",
-          "intrinsic_type": "Integer",
-          "group": "位置与尺寸",
-          "default_type": "number",
-          "default_value": "-1",
-          "presets": [
-            "-1",
-            "0",
-            "100",
-            "500"
-          ],
-          "description": "目标屏幕 Y 坐标 (-1 表示保持不变，使用绝对屏幕逻辑像素) (变量名: y)"
-        },
-        {
-          "name": "width",
-          "display_name": "宽度 (Width)",
-          "intrinsic_type": "Integer",
-          "group": "位置与尺寸",
-          "default_type": "number",
-          "default_value": "-1",
-          "presets": [
-            "-1",
-            "800",
-            "1024",
-            "1920"
-          ],
-          "description": "目标窗口宽度 (-1 表示保持不变) (变量名: width)"
-        },
-        {
-          "name": "height",
-          "display_name": "高度 (Height)",
-          "intrinsic_type": "Integer",
-          "group": "位置与尺寸",
-          "default_type": "number",
-          "default_value": "-1",
-          "presets": [
-            "-1",
-            "600",
-            "768",
-            "1080"
-          ],
-          "description": "目标窗口高度 (-1 表示保持不变) (变量名: height)"
-        }
-      ],
-      "output_type": "bool"
+      "aliases": [
+        "查找窗口",
+        "寻找窗口",
+        "定位窗口",
+        "找窗口",
+        "获取窗口句柄",
+        "查找捕获目标窗口",
+        "查找捕獲目標窗口",
+        "查找记事本窗口",
+        "尋找視窗",
+        "搜尋視窗",
+        "定位視窗",
+        "找視窗",
+        "取得視窗控制代碼",
+        "尋找記事本視窗",
+        "尋找窗口",
+        "find window",
+        "locate window",
+        "get window handle",
+        "search window",
+        "find window Notepad",
+        "Capture Window",
+        "Find Window",
+        "ウィンドウを検索",
+        "ウィンドウ検索",
+        "ウィンドウハンドル取得",
+        "ウィンドウ探す",
+        "창 찾기",
+        "윈도우 핸들 가져오기",
+        "창 검색",
+        "fenster suchen",
+        "fenster-handle ermitteln",
+        "fenster finden",
+        "rechercher la fenêtre",
+        "trouver la fenêtre",
+        "obtenir le handle de la fenêtre"
+      ]
     },
     {
       "tag": "WaitWindow",
-      "display_name": "等待窗口状态 (WaitWindow)",
+      "display_name": "等待窗口状态",
       "icon": "⏳",
       "platforms": "Windows",
       "description": "等待目标窗口出现 (Appears)、消失 (Disappears) 或被激活为前台 (Active)",
@@ -1015,7 +185,12 @@
         "appears",
         "disappears",
         "active",
-        "等待窗口"
+        "等待窗口",
+        "窗口出现",
+        "窗口消失",
+        "WaitWindow",
+        "wait_window",
+        "wait_for_window"
       ],
       "fields": [
         {
@@ -1023,7 +198,7 @@
           "display_name": "父窗口",
           "intrinsic_type": "Wnd",
           "group": "作用域",
-          "default_type": "string",
+          "default_type": "Wnd",
           "default_value": "",
           "presets": [
             "Desktop",
@@ -1035,9 +210,9 @@
           "name": "caption",
           "display_name": "窗口标题",
           "intrinsic_type": "String",
-          "required": true,
+          "required": false,
           "group": "匹配条件",
-          "default_type": "string",
+          "default_type": "String",
           "default_value": "",
           "presets": [],
           "description": "窗口标题（支持通配符） (变量名: caption)"
@@ -1047,18 +222,29 @@
           "display_name": "窗口类名",
           "intrinsic_type": "String",
           "group": "匹配条件",
-          "default_type": "string",
+          "default_type": "String",
           "default_value": "",
           "presets": [],
           "description": "窗口类名 (变量名: window_class)"
         },
         {
+          "name": "process_name",
+          "display_name": "进程名称",
+          "intrinsic_type": "String",
+          "group": "匹配条件",
+          "default_type": "String",
+          "default_value": "",
+          "presets": [],
+          "description": "目标可执行进程名称（如 notepad.exe, msedge.exe 等） (变量名: process_name)"
+        },
+        {
           "name": "state",
           "display_name": "目标状态",
           "intrinsic_type": "Enum",
+          "enum_type": "WaitWindowState",
           "required": true,
           "group": "等待控制",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "Appears",
           "presets": [
             "Appears",
@@ -1073,7 +259,7 @@
           "intrinsic_type": "Integer",
           "required": true,
           "group": "等待控制",
-          "default_type": "number",
+          "default_type": "Number",
           "default_value": "30000",
           "presets": [
             "5000",
@@ -1089,7 +275,7 @@
           "intrinsic_type": "Boolean",
           "group": "等待控制",
           "is_advanced": true,
-          "default_type": "boolean",
+          "default_type": "Boolean",
           "default_value": "true",
           "presets": [
             "true",
@@ -1098,22 +284,158 @@
           "description": "超时未满足状态时是否抛出异常阻断流程 (true 抛错, false 不抛错) (变量名: throw_on_timeout)"
         }
       ],
-      "output_type": "wnd"
+      "output_type": "wnd",
+      "output_variables": [
+        {
+          "name": "last_window_status",
+          "type": "boolean",
+          "description": "等待目标状态是否成功达成 (true/false)"
+        },
+        {
+          "name": "last_window_hwnd",
+          "type": "integer",
+          "description": "匹配到的窗口句柄 (HWND)"
+        }
+      ],
+      "aliases": [
+        "等待窗口出现/消失",
+        "等待窗口出現/消失",
+        "Wait Window Appears",
+        "Wait Window Disappears",
+        "ウィンドウ待機",
+        "창 대기"
+      ]
     },
     {
-      "tag": "GetWindowInfo",
-      "display_name": "获取窗口综合信息 (GetWindowInfo)",
-      "icon": "ℹ️",
+      "tag": "EnumWindows",
+      "display_name": "枚举所有窗口",
+      "icon": "📑",
       "platforms": "Windows",
-      "description": "一次性读取并返回窗口的句柄、标题、类名、PID、进程名、坐标宽高及状态属性",
+      "description": "获取电脑当前所有匹配条件的窗口集合列表 (Wnds)，支持按标题、类名、进程名过滤及可见性筛选",
       "keywords": [
         "window",
-        "info",
-        "inspect",
-        "attributes",
-        "rect",
-        "pid",
-        "获取窗口信息"
+        "enum",
+        "list",
+        "枚举窗口",
+        "窗口列表",
+        "多窗口",
+        "遍历窗口",
+        "从左到右",
+        "从上到下",
+        "查找多窗口",
+        "EnumWindows",
+        "enum_windows",
+        "find_windows"
+      ],
+      "fields": [
+        {
+          "name": "parent_window",
+          "display_name": "父窗口",
+          "intrinsic_type": "Wnd",
+          "required": false,
+          "group": "作用域",
+          "default_type": "Wnd",
+          "default_value": "",
+          "presets": [
+            "Desktop",
+            "Foreground"
+          ],
+          "description": "父窗口对象或句柄，留空时枚举所有顶层窗口 (变量名: parent_window)"
+        },
+        {
+          "name": "caption",
+          "display_name": "窗口标题过滤",
+          "intrinsic_type": "String",
+          "group": "过滤条件",
+          "default_type": "String",
+          "default_value": "",
+          "presets": [],
+          "description": "根据窗口标题过滤（支持通配符，如 *记事本*），留空不限制 (变量名: caption)"
+        },
+        {
+          "name": "window_class",
+          "display_name": "窗口类名过滤",
+          "intrinsic_type": "String",
+          "group": "过滤条件",
+          "default_type": "String",
+          "default_value": "",
+          "presets": [],
+          "description": "根据窗口类名过滤（如 Notepad, Chrome_WidgetWin_1），留空不限制 (变量名: window_class)"
+        },
+        {
+          "name": "process_name",
+          "display_name": "进程名称过滤",
+          "intrinsic_type": "String",
+          "group": "过滤条件",
+          "default_type": "String",
+          "default_value": "",
+          "presets": [],
+          "description": "根据窗口所属进程可执行文件名过滤（如 notepad.exe, msedge.exe），留空不限制 (变量名: process_name)"
+        },
+        {
+          "name": "visible",
+          "display_name": "可见性筛选",
+          "intrinsic_type": "Enum",
+          "enum_type": "WindowVisibilityScope",
+          "group": "筛选与排序",
+          "default_type": "Enum",
+          "default_value": "Visible",
+          "presets": [
+            "Visible",
+            "All",
+            "Hidden"
+          ],
+          "description": "窗口可见性筛选条件: visible (仅可见窗口，默认), all (全部窗口), hidden (仅隐藏窗口) (变量名: visible)"
+        },
+        {
+          "name": "sort_direction",
+          "display_name": "排序规则",
+          "intrinsic_type": "Enum",
+          "enum_type": "WindowSortDirection",
+          "group": "筛选与排序",
+          "default_type": "Enum",
+          "default_value": "ZOrder",
+          "presets": [
+            "ZOrder",
+            "LeftToRight",
+            "TopToBottom",
+            "RightToLeft",
+            "BottomToTop"
+          ],
+          "description": "多窗口排序规则：ZOrder (Z 轴前台焦点优先，默认), LeftToRight (屏幕物理位置从左到右), TopToBottom (屏幕物理位置从上到下), RightToLeft (屏幕从右到左), BottomToTop (屏幕从下到上) (变量名: sort_direction)"
+        }
+      ],
+      "output_type": "array",
+      "aliases": [
+        "枚举/遍历顶层与子窗口",
+        "列舉/遍歷頂層與子窗口",
+        "Enumerate Windows",
+        "Enum Windows",
+        "ウィンドウ列挙",
+        "창 열거"
+      ]
+    },
+    {
+      "tag": "CheckWindowState",
+      "display_name": "检查窗口状态",
+      "icon": "👁️",
+      "platforms": "Windows",
+      "description": "轻量级获取并检查指定窗口的核心形态与显示状态（是否存在、是否可见、是否最小化、是否最大化、是否处于前台激活）",
+      "keywords": [
+        "window",
+        "state",
+        "exists",
+        "visible",
+        "minimized",
+        "maximized",
+        "active",
+        "检查窗口状态",
+        "窗口状态",
+        "检测窗口",
+        "CheckWindowState",
+        "window_state",
+        "is_minimized",
+        "is_maximized"
       ],
       "fields": [
         {
@@ -1122,7 +444,7 @@
           "intrinsic_type": "Wnd",
           "required": true,
           "group": "窗口目标",
-          "default_type": "string",
+          "default_type": "Wnd",
           "default_value": "",
           "presets": [
             "Foreground",
@@ -1131,7 +453,861 @@
           "description": "目标窗口对象或句柄 (变量名: window)"
         }
       ],
-      "output_type": "string"
+      "output_type": "boolean",
+      "output_variables": [
+        {
+          "name": "last_window_exists",
+          "type": "boolean",
+          "description": "窗口句柄是否存在 (true/false)"
+        },
+        {
+          "name": "last_window_visible",
+          "type": "boolean",
+          "description": "窗口是否处于显示可见状态 (true/false)"
+        },
+        {
+          "name": "last_window_minimized",
+          "type": "boolean",
+          "description": "窗口是否处于最小化状态 (true/false)"
+        },
+        {
+          "name": "last_window_maximized",
+          "type": "boolean",
+          "description": "窗口是否处于最大化状态 (true/false)"
+        },
+        {
+          "name": "last_window_active",
+          "type": "boolean",
+          "description": "窗口是否为当前前台活动窗口 (true/false)"
+        }
+      ],
+      "aliases": [
+        "全面检测窗口状态",
+        "全面檢測窗口狀態",
+        "Check Window State",
+        "Inspect Window State",
+        "ウィンドウ状態確認",
+        "창 상태 확인"
+      ]
+    },
+    {
+      "tag": "SetWindowState",
+      "display_name": "设置窗口形态与显隐",
+      "icon": "👁️",
+      "platforms": "Windows",
+      "description": "统一控制指定窗口的显隐与形态（显示 Show、隐藏 Hide、最大化 Maximize、最小化 Minimize、还原 Restore）",
+      "keywords": [
+        "window",
+        "state",
+        "visible",
+        "show",
+        "hide",
+        "maximize",
+        "minimize",
+        "窗口形态",
+        "设置窗口状态",
+        "最小化窗口",
+        "最大化窗口",
+        "隐藏窗口",
+        "SetWindowState",
+        "show_window"
+      ],
+      "fields": [
+        {
+          "name": "window",
+          "display_name": "目标窗口",
+          "intrinsic_type": "Wnd",
+          "required": true,
+          "group": "窗口目标",
+          "default_type": "Wnd",
+          "default_value": "",
+          "presets": [
+            "Foreground",
+            "Desktop"
+          ],
+          "description": "目标窗口对象或引用（推荐传入由 FindWindow 产生的窗口变量，如 @wnd_1；支持 Foreground、Desktop） (变量名: window)"
+        },
+        {
+          "name": "state",
+          "display_name": "显隐状态操作",
+          "intrinsic_type": "Enum",
+          "enum_type": "WindowState",
+          "required": true,
+          "group": "状态操作",
+          "default_type": "Enum",
+          "default_value": "Show",
+          "presets": [
+            "Show",
+            "Hide",
+            "Maximize",
+            "Minimize",
+            "Restore"
+          ],
+          "description": "显隐控制选项 (变量名: state)"
+        }
+      ],
+      "output_type": "boolean",
+      "aliases": [
+        "设置窗口状态",
+        "設置窗口狀態",
+        "Set Window State",
+        "Show / Hide Window",
+        "ウィンドウ表示状態変更",
+        "창 상태 설정"
+      ]
+    },
+    {
+      "tag": "SetWindowGeometry",
+      "display_name": "设置窗口位置与尺寸",
+      "icon": "📐",
+      "platforms": "Windows",
+      "description": "主推荐位置尺寸设置原子：一次性设置窗口位置 (X, Y) 与尺寸 (Width, Height)，传入 -1 表示保持对应维度不变（提示：X/Y 坐标使用多显示器屏幕绝对逻辑像素，兼容高 DPI 缩放自适应）",
+      "keywords": [
+        "window",
+        "geometry",
+        "bounds",
+        "move",
+        "resize",
+        "窗口位置与尺寸",
+        "移动窗口",
+        "调整窗口大小",
+        "SetWindowGeometry",
+        "move_window",
+        "resize_window"
+      ],
+      "fields": [
+        {
+          "name": "window",
+          "display_name": "目标窗口",
+          "intrinsic_type": "Wnd",
+          "required": true,
+          "group": "窗口目标",
+          "default_type": "Wnd",
+          "default_value": "",
+          "presets": [
+            "Foreground",
+            "Desktop"
+          ],
+          "description": "目标窗口对象或句柄 (变量名: window)"
+        },
+        {
+          "name": "x",
+          "display_name": "X 坐标",
+          "intrinsic_type": "Integer",
+          "group": "位置与尺寸",
+          "default_type": "Number",
+          "default_value": "-1",
+          "presets": [
+            "-1",
+            "0",
+            "100",
+            "500"
+          ],
+          "description": "目标屏幕 X 坐标 (-1 表示保持现有值不变，使用绝对屏幕逻辑像素) (变量名: x)"
+        },
+        {
+          "name": "y",
+          "display_name": "Y 坐标",
+          "intrinsic_type": "Integer",
+          "group": "位置与尺寸",
+          "default_type": "Number",
+          "default_value": "-1",
+          "presets": [
+            "-1",
+            "0",
+            "100",
+            "500"
+          ],
+          "description": "目标屏幕 Y 坐标 (-1 表示保持现有值不变，使用绝对屏幕逻辑像素) (变量名: y)"
+        },
+        {
+          "name": "width",
+          "display_name": "宽度 (Width)",
+          "intrinsic_type": "Integer",
+          "group": "位置与尺寸",
+          "default_type": "Number",
+          "default_value": "-1",
+          "presets": [
+            "-1",
+            "800",
+            "1024",
+            "1920"
+          ],
+          "description": "目标窗口宽度 (-1 表示保持现有值不变) (变量名: width)"
+        },
+        {
+          "name": "height",
+          "display_name": "高度 (Height)",
+          "intrinsic_type": "Integer",
+          "group": "位置与尺寸",
+          "default_type": "Number",
+          "default_value": "-1",
+          "presets": [
+            "-1",
+            "600",
+            "768",
+            "1080"
+          ],
+          "description": "目标窗口高度 (-1 表示保持现有值不变) (变量名: height)"
+        }
+      ],
+      "output_type": "boolean",
+      "aliases": [
+        "调整窗口位置与尺寸",
+        "調整窗口位置與尺寸",
+        "Set Window Geometry",
+        "Move & Resize Window",
+        "ウィンドウ位置・サイズ変更",
+        "창 위치 및 크기 변경"
+      ]
+    },
+    {
+      "tag": "GetWindowAnchorPoint",
+      "display_name": "获取窗口锚点坐标",
+      "icon": "📍",
+      "platforms": "Windows",
+      "description": "快速获取窗口中心点、左上角、右上角（如关闭按钮）或自定义像素偏移处的屏幕物理坐标 (Point)",
+      "keywords": [
+        "window",
+        "anchor",
+        "point",
+        "center",
+        "relative",
+        "获取窗口锚点坐标",
+        "获取窗口中心点",
+        "窗口坐标",
+        "窗口锚点",
+        "中心坐标",
+        "关闭按钮坐标",
+        "GetWindowAnchorPoint",
+        "window_anchor"
+      ],
+      "fields": [
+        {
+          "name": "window",
+          "display_name": "目标窗口",
+          "intrinsic_type": "Wnd",
+          "required": true,
+          "group": "窗口目标",
+          "default_type": "Wnd",
+          "default_value": "",
+          "presets": [
+            "Foreground",
+            "Desktop"
+          ],
+          "description": "目标窗口对象或引用（推荐传入由 FindWindow 产生的窗口变量，如 @wnd_1；支持 Foreground、Desktop） (变量名: window)"
+        },
+        {
+          "name": "relative",
+          "display_name": "锚点方位",
+          "intrinsic_type": "Enum",
+          "enum_type": "WindowRelativeAnchor",
+          "required": true,
+          "group": "锚点与偏移",
+          "default_type": "Enum",
+          "default_value": "Center",
+          "presets": [
+            "Center",
+            "TopLeft",
+            "TopRight",
+            "TopRightClose",
+            "BottomLeft",
+            "BottomRight"
+          ],
+          "description": "基准锚点：Center (窗口中心点), TopLeft (左上角), TopRight (右上角), TopRightClose (右上角关闭按钮区域，自动偏移 x=-20, y=15), BottomLeft, BottomRight (变量名: relative)"
+        },
+        {
+          "name": "offset_x",
+          "display_name": "X 坐标偏移",
+          "intrinsic_type": "Integer",
+          "group": "锚点与偏移",
+          "default_type": "Number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "10",
+            "-10",
+            "100"
+          ],
+          "description": "相对锚点的可选 X 轴像素偏移量（留空或 0 表示按锚点基准） (变量名: offset_x)"
+        },
+        {
+          "name": "offset_y",
+          "display_name": "Y 坐标偏移",
+          "intrinsic_type": "Integer",
+          "group": "锚点与偏移",
+          "default_type": "Number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "10",
+            "-10",
+            "100"
+          ],
+          "description": "相对锚点的可选 Y 轴像素偏移量（留空或 0 表示按锚点基准） (变量名: offset_y)"
+        }
+      ],
+      "output_type": "point",
+      "aliases": [
+        "获取窗口锚点坐标",
+        "獲取窗口錨點座標",
+        "Get Window Anchor Point",
+        "Window Relative Point",
+        "ウィンドウアンカー取得",
+        "창 앵커 좌표 조회"
+      ]
+    },
+    {
+      "tag": "HighlightWindow",
+      "display_name": "高亮窗口",
+      "icon": "🎯",
+      "platforms": "Windows",
+      "description": "在屏幕上对目标窗口外框进行高对比度彩色高亮边框闪烁，便于视觉调试与窗口定位提示",
+      "keywords": [
+        "window",
+        "highlight",
+        "flash",
+        "高亮窗口",
+        "红框高亮",
+        "视觉调试",
+        "闪烁窗口",
+        "窗口红框",
+        "闪烁任务栏",
+        "HighlightWindow",
+        "highlight_window",
+        "flash_window"
+      ],
+      "fields": [
+        {
+          "name": "window",
+          "display_name": "目标窗口",
+          "intrinsic_type": "Wnd",
+          "required": true,
+          "group": "窗口目标",
+          "default_type": "Wnd",
+          "default_value": "",
+          "presets": [
+            "Foreground",
+            "Desktop"
+          ],
+          "description": "目标窗口对象、标题或窗口句柄 (变量名: window)"
+        },
+        {
+          "name": "mode",
+          "display_name": "高亮模式",
+          "intrinsic_type": "Enum",
+          "enum_type": "HighlightMode",
+          "group": "高亮效果",
+          "default_type": "Enum",
+          "default_value": "Highlight",
+          "presets": [
+            "Highlight",
+            "Taskbar",
+            "Both"
+          ],
+          "description": "提示模式：屏幕边框高亮、任务栏图标闪烁或二者同时执行 (变量名: mode)"
+        },
+        {
+          "name": "color",
+          "display_name": "边框高亮颜色",
+          "intrinsic_type": "Enum",
+          "enum_type": "HighlightColor",
+          "group": "高亮效果",
+          "default_type": "Enum",
+          "default_value": "#FF3B30",
+          "presets": [
+            "#FF3B30",
+            "#FF9500",
+            "#007AFF",
+            "#34C759"
+          ],
+          "description": "高亮边框颜色 (Hex 格式颜色代码) (变量名: color)"
+        },
+        {
+          "name": "count",
+          "display_name": "闪烁次数",
+          "intrinsic_type": "Integer",
+          "group": "时长与次数",
+          "default_type": "Number",
+          "default_value": "1",
+          "presets": [
+            "1",
+            "3",
+            "5"
+          ],
+          "description": "闪烁或高亮脉冲次数 (变量名: count)"
+        },
+        {
+          "name": "duration",
+          "display_name": "持续时间 (ms)",
+          "intrinsic_type": "Integer",
+          "group": "时长与次数",
+          "default_type": "Number",
+          "default_value": "1500",
+          "presets": [
+            "500",
+            "1000",
+            "1500",
+            "2000"
+          ],
+          "description": "高亮或闪烁的总持续时间（毫秒） (变量名: duration)"
+        }
+      ],
+      "output_type": "boolean",
+      "output_variables": [
+        {
+          "name": "last_window_status",
+          "type": "boolean",
+          "description": "高亮闪烁是否成功执行完成"
+        }
+      ],
+      "aliases": [
+        "红框高亮/闪烁窗口",
+        "紅框高亮/閃爍窗口",
+        "Highlight Window Border",
+        "Flash Window Taskbar",
+        "ウィンドウハイライト",
+        "창 하이라이트"
+      ]
+    },
+    {
+      "tag": "GetWindowInfo",
+      "display_name": "获取窗口综合信息",
+      "icon": "ℹ️",
+      "platforms": "Windows",
+      "description": "多维元数据综合检视算子：一次性获取目标窗口的句柄、标题、类名、PID、进程名、屏幕外接矩形边界及显隐状态",
+      "keywords": [
+        "window",
+        "info",
+        "inspect",
+        "attributes",
+        "rect",
+        "pid",
+        "获取窗口信息",
+        "窗口信息",
+        "获取PID",
+        "窗口尺寸",
+        "GetWindowInfo",
+        "get_window_info"
+      ],
+      "fields": [
+        {
+          "name": "window",
+          "display_name": "目标窗口",
+          "intrinsic_type": "Wnd",
+          "required": true,
+          "group": "窗口目标",
+          "default_type": "Wnd",
+          "default_value": "",
+          "presets": [
+            "Foreground",
+            "Desktop"
+          ],
+          "description": "目标窗口对象或句柄 (变量名: window)"
+        }
+      ],
+      "output_type": "object",
+      "output_variables": [
+        {
+          "name": "last_window_hwnd",
+          "type": "integer",
+          "description": "目标窗口原生句柄 (HWND)"
+        },
+        {
+          "name": "last_window_title",
+          "type": "string",
+          "description": "窗口标题文本"
+        },
+        {
+          "name": "last_window_class",
+          "type": "string",
+          "description": "窗口类名"
+        },
+        {
+          "name": "last_window_pid",
+          "type": "integer",
+          "description": "窗口所属进程 PID"
+        },
+        {
+          "name": "last_window_process",
+          "type": "string",
+          "description": "窗口所属进程名称"
+        },
+        {
+          "name": "last_window_rect",
+          "type": "rect",
+          "description": "窗口屏幕外接矩形 (x, y, width, height)"
+        },
+        {
+          "name": "last_window_visible",
+          "type": "boolean",
+          "description": "窗口是否可见 (true/false)"
+        }
+      ],
+      "aliases": [
+        "获取窗口综合属性信息",
+        "獲取窗口綜合屬性資訊",
+        "Get Window Information",
+        "Inspect Window Metadata",
+        "ウィンドウ情報取得",
+        "창 정보 조회"
+      ]
+    },
+    {
+      "tag": "GetWindowCaption",
+      "display_name": "获取窗口标题",
+      "icon": "🏷️",
+      "platforms": "Windows",
+      "description": "轻量级只读原子算子：仅极速读取指定窗口的当前标题栏文本（与 SetWindowCaption 读写对称，无额外元数据开销）",
+      "keywords": [
+        "window",
+        "caption",
+        "title",
+        "窗口标题",
+        "获取窗口标题",
+        "读取标题",
+        "GetWindowCaption",
+        "get_title",
+        "window_caption"
+      ],
+      "fields": [
+        {
+          "name": "window",
+          "display_name": "目标窗口",
+          "intrinsic_type": "Wnd",
+          "required": true,
+          "group": "窗口目标",
+          "default_type": "Wnd",
+          "default_value": "",
+          "presets": [
+            "Foreground",
+            "Desktop"
+          ],
+          "description": "目标窗口 (变量名: window)"
+        }
+      ],
+      "output_type": "string",
+      "aliases": [
+        "获取窗口标题/类名",
+        "獲取窗口標題/類名",
+        "Get Window Caption",
+        "Read Window Title",
+        "ウィンドウタイトル取得",
+        "창 제목 조회"
+      ]
+    },
+    {
+      "tag": "SetWindowCaption",
+      "display_name": "设置窗口标题",
+      "icon": "✏️",
+      "platforms": "Windows",
+      "description": "将指定窗口的标题栏更新修改为新文本内容",
+      "keywords": [
+        "window",
+        "caption",
+        "title",
+        "设置标题",
+        "修改窗口标题",
+        "重命名窗口",
+        "SetWindowCaption",
+        "set_title",
+        "set_caption"
+      ],
+      "fields": [
+        {
+          "name": "window",
+          "display_name": "目标窗口",
+          "intrinsic_type": "Wnd",
+          "required": true,
+          "group": "窗口目标",
+          "default_type": "Wnd",
+          "default_value": "",
+          "presets": [
+            "Foreground",
+            "Desktop"
+          ],
+          "description": "目标窗口 (变量名: window)"
+        },
+        {
+          "name": "caption",
+          "display_name": "新标题",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "标题文本",
+          "default_type": "String",
+          "default_value": "",
+          "presets": [],
+          "description": "要设置的窗口新标题文本 (变量名: caption)"
+        }
+      ],
+      "output_type": "boolean",
+      "aliases": [
+        "修改窗口标题",
+        "修改窗口標題",
+        "Set Window Caption",
+        "Rename Window Title",
+        "ウィンドウタイトル変更",
+        "창 제목 변경"
+      ]
+    },
+    {
+      "tag": "GetWindowAncestor",
+      "display_name": "获取祖先窗口",
+      "icon": "🌳",
+      "platforms": "Windows",
+      "description": "获取指定窗口的父窗口、根窗口或顶层拥有者窗口对象 (Wnd)",
+      "keywords": [
+        "window",
+        "ancestor",
+        "parent",
+        "root",
+        "owner",
+        "获取祖先窗口",
+        "获取父窗口",
+        "父窗口",
+        "祖先窗口",
+        "根窗口",
+        "GetWindowAncestor",
+        "parent_window",
+        "root_window"
+      ],
+      "fields": [
+        {
+          "name": "window",
+          "display_name": "子窗口对象",
+          "intrinsic_type": "Wnd",
+          "required": true,
+          "group": "窗口目标",
+          "default_type": "Wnd",
+          "default_value": "",
+          "presets": [
+            "Foreground",
+            "Desktop"
+          ],
+          "description": "目标子窗口 (变量名: window)"
+        },
+        {
+          "name": "ancestor",
+          "display_name": "关系类型",
+          "intrinsic_type": "Enum",
+          "enum_type": "WindowAncestorType",
+          "required": true,
+          "group": "关系类型",
+          "default_type": "Enum",
+          "default_value": "Parent",
+          "presets": [
+            "Parent",
+            "Root",
+            "RootOwner"
+          ],
+          "description": "祖先层级类型 (变量名: ancestor)"
+        }
+      ],
+      "output_type": "wnd",
+      "aliases": [
+        "获取父窗口/祖先窗口",
+        "獲取父窗口/祖先窗口",
+        "Get Window Ancestor",
+        "Get Parent Window",
+        "親ウィンドウ取得",
+        "부모 창 조회"
+      ]
+    },
+    {
+      "tag": "ActiveWindow",
+      "display_name": "激活窗口",
+      "icon": "🪟",
+      "platforms": "Windows",
+      "description": "将指定的软件窗口还原并激活到系统前台获取焦点，或调整其在屏幕多图层中的 Z-Order 覆盖关系（置顶 TopMost、取消置顶 NoTopMost、移到顶层 Top、移到底层 Bottom）",
+      "keywords": [
+        "window",
+        "active",
+        "foreground",
+        "zorder",
+        "topmost",
+        "激活窗口",
+        "置顶窗口",
+        "激活该窗口",
+        "激活此窗口",
+        "激活当前窗口",
+        "激活目标窗口",
+        "激活",
+        "窗口置顶",
+        "置顶该窗口",
+        "置顶此窗口",
+        "前台焦点",
+        "前台激活",
+        "ActiveWindow",
+        "activate_window",
+        "set_foreground"
+      ],
+      "fields": [
+        {
+          "name": "window",
+          "display_name": "目标窗口",
+          "intrinsic_type": "Wnd",
+          "required": true,
+          "group": "窗口目标",
+          "default_type": "Wnd",
+          "default_value": "",
+          "presets": [
+            "Foreground",
+            "Desktop"
+          ],
+          "description": "待控制的目标窗口对象或引用（推荐传入由 FindWindow 产生的窗口变量，如 @wnd_1；支持 Foreground、Desktop） (变量名: window)"
+        },
+        {
+          "name": "order",
+          "display_name": "激活与层级模式",
+          "intrinsic_type": "Enum",
+          "enum_type": "WindowPosition",
+          "required": false,
+          "group": "控制模式",
+          "default_type": "Enum",
+          "default_value": "Foreground",
+          "presets": [
+            "Foreground",
+            "TopMost",
+            "NoTopMost",
+            "Top",
+            "Bottom"
+          ],
+          "description": "窗口激活与 Z-Order 层级控制选项：Foreground (前台激活获取焦点), TopMost (置顶常驻悬浮), NoTopMost (取消置顶), Top (移到顶层), Bottom (移到底层) (变量名: order)"
+        },
+        {
+          "name": "timeout_ms",
+          "display_name": "超时时间 (毫秒)",
+          "intrinsic_type": "Integer",
+          "group": "超时设置",
+          "is_advanced": true,
+          "default_type": "Number",
+          "default_value": "5000",
+          "presets": [
+            "0",
+            "3000",
+            "5000",
+            "10000"
+          ],
+          "description": "查找或激活目标窗口的最长等待超时时间（毫秒，0 表示立即尝试） (变量名: timeout_ms)"
+        }
+      ],
+      "output_type": "wnd",
+      "output_variables": [
+        {
+          "name": "last_window_status",
+          "type": "boolean",
+          "description": "目标窗口是否成功激活到前台"
+        }
+      ],
+      "aliases": [
+        "激活/置顶窗口",
+        "激活/置頂窗口",
+        "Activate Window",
+        "Set Window Foreground",
+        "前台窗口",
+        "顯示窗口",
+        "啟用視窗",
+        "啟動最上層視窗",
+        "置頂視窗",
+        "前台焦點",
+        "激活该窗口",
+        "激活此窗口",
+        "激活当前窗口",
+        "激活目标窗口",
+        "激活",
+        "bring window to top",
+        "set window top-most",
+        "set foreground window",
+        "ウィンドウアクティブ化",
+        "창 활성화"
+      ]
+    },
+    {
+      "tag": "CloseWindow",
+      "display_name": "关闭窗口",
+      "icon": "❌",
+      "platforms": "Windows",
+      "description": "向指定的软件或弹窗发送关闭指令",
+      "keywords": [
+        "window",
+        "close",
+        "destroy",
+        "关闭窗口",
+        "关闭该窗口",
+        "关闭此窗口",
+        "关闭当前窗口",
+        "关闭",
+        "退出程序",
+        "杀进程",
+        "CloseWindow",
+        "close_window",
+        "kill_process"
+      ],
+      "fields": [
+        {
+          "name": "window",
+          "display_name": "目标窗口",
+          "intrinsic_type": "Wnd",
+          "required": true,
+          "group": "窗口目标",
+          "default_type": "Wnd",
+          "default_value": "",
+          "presets": [
+            "Foreground",
+            "Desktop"
+          ],
+          "description": "待关闭的目标窗口对象或引用（推荐传入由 FindWindow 产生的窗口变量，如 @wnd_1；支持 Foreground、Desktop） (变量名: window)"
+        },
+        {
+          "name": "timeout_ms",
+          "display_name": "超时时间 (毫秒)",
+          "intrinsic_type": "Integer",
+          "group": "超时与强制",
+          "is_advanced": true,
+          "default_type": "Number",
+          "default_value": "5000",
+          "presets": [
+            "0",
+            "3000",
+            "5000",
+            "10000"
+          ],
+          "description": "等待目标窗口响应关闭指令的最长超时时间（毫秒，0 表示立即发送） (变量名: timeout_ms)"
+        },
+        {
+          "name": "force_kill",
+          "display_name": "超时强制关闭进程",
+          "intrinsic_type": "Boolean",
+          "group": "超时与强制",
+          "is_advanced": true,
+          "default_type": "Boolean",
+          "default_value": "false",
+          "presets": [
+            "true",
+            "false"
+          ],
+          "description": "优雅关闭超时或目标窗口无响应时是否强制终止所属进程 (变量名: force_kill)"
+        }
+      ],
+      "output_type": "boolean",
+      "output_variables": [
+        {
+          "name": "last_window_status",
+          "type": "boolean",
+          "description": "窗口是否成功关闭或强制退出"
+        }
+      ],
+      "aliases": [
+        "关闭窗口",
+        "關閉窗口",
+        "Close Window",
+        "Kill Process Window",
+        "关闭该窗口",
+        "关闭此窗口",
+        "关闭当前窗口",
+        "ウィンドウ閉じる",
+        "창 닫기"
+      ]
     }
   ]
 }

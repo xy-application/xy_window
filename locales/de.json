@@ -39,14 +39,6 @@
       "display_name": "Relative Fensterkoordinaten berechnen (GetWindowPoint)",
       "description": "Berechnet Bildschirmkoordinaten basierend auf Anker und Offset"
     },
-    "IsWindowExists": {
-      "display_name": "Prüfen ob Fenster existiert (IsWindowExists)",
-      "description": "Schnelle Prüfung ob das Fenster im System existiert"
-    },
-    "IsWindowVisible": {
-      "display_name": "Prüfen ob Fenster sichtbar ist (IsWindowVisible)",
-      "description": "Schnelle Prüfung ob das Fenster aktuell sichtbar ist"
-    },
     "MessageBox": {
       "display_name": "Meldungsfenster anzeigen (MessageBox)",
       "description": "Zeigt ein Dialogfenster mit benutzerdefiniertem Text an"

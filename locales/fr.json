@@ -39,14 +39,6 @@
       "display_name": "Calculer les coordonnées de la fenêtre (GetWindowPoint)",
       "description": "Calcule les coordonnées écran relatives au point d'ancrage"
     },
-    "IsWindowExists": {
-      "display_name": "Vérifier si la fenêtre existe (IsWindowExists)",
-      "description": "Vérifie rapidement si la fenêtre existe dans le système"
-    },
-    "IsWindowVisible": {
-      "display_name": "Vérifier la visibilité de la fenêtre (IsWindowVisible)",
-      "description": "Vérifie si la fenêtre est actuellement visible à l'écran"
-    },
     "MessageBox": {
       "display_name": "Afficher une boîte de message (MessageBox)",
       "description": "Affiche une boîte de dialogue avec un texte personnalisé"

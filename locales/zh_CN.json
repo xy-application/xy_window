@@ -4,8 +4,8 @@
   "group": "窗口",
   "actions": {
     "ActiveWindow": {
-      "display_name": "激活窗口 (ActiveWindow)",
-      "description": "将指定窗口带到前台并设为当前活动激活状态"
+      "display_name": "激活与置顶窗口 (ActiveWindow)",
+      "description": "将指定窗口还原并激活到系统前台获取焦点，或调整其在屏幕多图层中的 Z-Order 覆盖关系（置顶 TopMost、取消置顶、移到顶层）"
     },
     "CloseWindow": {
       "display_name": "关闭窗口 (CloseWindow)",
@@ -13,11 +13,11 @@
     },
     "EnumWindows": {
       "display_name": "枚举所有窗口 (EnumWindows)",
-      "description": "遍历系统全部可见或顶层窗口并返回窗口列表"
+      "description": "批量枚举符合条件的窗口集合列表 (Wnds)，支持标题、类名、进程名过滤与排序（如需查找单个目标窗口请使用 FindWindow）"
     },
     "FindWindow": {
       "display_name": "查找窗口 (FindWindow)",
-      "description": "根据类名、标题关键字或进程名称精确/模糊查找窗口句柄"
+      "description": "根据类名、标题关键字或进程名称精确/模糊即时查找窗口句柄（快照探测；等待窗口请用 WaitWindow）"
     },
     "FlashWindow": {
       "display_name": "闪烁窗口提示 (FlashWindow)",
@@ -25,7 +25,7 @@
     },
     "GetWindowCaption": {
       "display_name": "获取窗口标题 (GetWindowCaption)",
-      "description": "读取指定窗口的当前标题栏文本内容"
+      "description": "轻量级极速读取指定窗口的当前标题栏文本（只读原子算子，与 SetWindowCaption 配套）"
     },
     "SetWindowCaption": {
       "display_name": "设置窗口标题 (SetWindowCaption)",
@@ -33,19 +33,19 @@
     },
     "GetWindowInfo": {
       "display_name": "获取窗口综合信息 (GetWindowInfo)",
-      "description": "一次性读取并返回窗口的句柄、标题、类名、PID、进程名、坐标宽高及状态属性"
+      "description": "一次性获取目标窗口的句柄、标题、类名、PID、进程名、屏幕边界 Rect 及状态属性（综合检视算子）"
+    },
+    "GetWindowAnchorPoint": {
+      "display_name": "获取窗口锚点坐标 (GetWindowAnchorPoint)",
+      "description": "快速获取窗口中心点、左上角、右上角（如关闭按钮）或自定义偏移处的绝对屏幕坐标"
     },
     "GetWindowPoint": {
-      "display_name": "获取窗口相对坐标 (GetWindowPoint)",
-      "description": "根据窗口锚点（如 TopLeft、Center）及像素偏移量计算相对窗口的屏幕物理坐标"
+      "display_name": "获取窗口锚点坐标 (GetWindowAnchorPoint)",
+      "description": "快速获取窗口中心点、左上角、右上角或自定义偏移处的绝对屏幕坐标"
     },
-    "IsWindowExists": {
-      "display_name": "判断窗口是否存在 (IsWindowExists)",
-      "description": "轻量级判断指定窗口当前是否存在于系统中，快速返回 true/false"
-    },
-    "IsWindowVisible": {
-      "display_name": "判断窗口是否可见 (IsWindowVisible)",
-      "description": "轻量级判断指定窗口在操作系统中当前是否处于显示/可见状态"
+    "CheckWindowState": {
+      "display_name": "检查窗口状态 (CheckWindowState)",
+      "description": "轻量级判断与获取窗口的核心形态与显示状态（存在、可见、最小化、最大化、前台激活）"
     },
     "MessageBox": {
       "display_name": "弹出提示消息框 (MessageBox)",
@@ -63,17 +63,13 @@
       "display_name": "设置窗口形态与显隐 (SetWindowState)",
       "description": "统一控制指定窗口的显隐与形态（显示 Show、隐藏 Hide、最大化 Maximize、最小化 Minimize、还原 Restore）"
     },
-    "SetWindowZOrder": {
-      "display_name": "设置窗口层级 (SetWindowZOrder)",
-      "description": "独立控制指定窗口的 Z-Order 层级关系（置顶 TopMost、取消置顶 NoTopMost、移到顶层 Top、移到底层 Bottom）"
+    "GetWindowAncestor": {
+      "display_name": "获取祖先窗口 (GetWindowAncestor)",
+      "description": "检索指定窗口的父窗口、根窗口或所有者窗口对象 (Wnd)"
     },
     "WaitWindow": {
       "display_name": "等待窗口状态 (WaitWindow)",
       "description": "等待目标窗口出现 (Appears)、消失 (Disappears) 或被激活为前台 (Active)"
-    },
-    "WindowAncestor": {
-      "display_name": "获取父级/祖先窗口 (WindowAncestor)",
-      "description": "获取当前子窗口所属的上层父窗口或主程序窗口"
     }
   }
 }

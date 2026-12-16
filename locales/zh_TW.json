@@ -39,14 +39,6 @@
       "display_name": "取得視窗相對座標 (GetWindowPoint)",
       "description": "根據視窗錨點（如 TopLeft、Center）及像素偏移量計算相對視窗的螢幕物理座標"
     },
-    "IsWindowExists": {
-      "display_name": "判斷視窗是否存在 (IsWindowExists)",
-      "description": "輕量級判斷指定視窗當前是否存在於系統中，快速傳回 true/false"
-    },
-    "IsWindowVisible": {
-      "display_name": "判斷視窗是否可見 (IsWindowVisible)",
-      "description": "輕量級判斷指定視窗在作業系統中當前是否處於顯示/可見狀態"
-    },
     "MessageBox": {
       "display_name": "彈出提示訊息方塊 (MessageBox)",
       "description": "在螢幕上彈出一個提示對話方塊，顯示自訂訊息內容"
