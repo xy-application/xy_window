@@ -5,7 +5,45 @@
   "actions": {
     "ActiveWindow": {
       "display_name": "Activate & Position Window (ActiveWindow)",
-      "description": "Bring target window to foreground focus or adjust its Z-Order layer position (TopMost, Top, Bottom)"
+      "description": "Bring target window to foreground focus or adjust its Z-Order layer position (TopMost, NoTopMost, Top, Bottom)",
+      "header_toolbar": {
+        "spy_window": {
+          "tooltip": "Spy target window (auto-fills window)"
+        }
+      },
+      "fields": {
+        "window": {
+          "display_name": "Target Window",
+          "group": "Target Window",
+          "description": "Target window object or reference (recommended: pass window variable from FindWindow such as @wnd_1; supports Foreground, Desktop)",
+          "presets": {
+            "Foreground": "Foreground (Current Active Window)",
+            "Desktop": "Desktop (System Desktop Window)"
+          },
+          "field_toolbar_actions": {
+            "spy_window": {
+              "tooltip": "Spy target window"
+            }
+          }
+        },
+        "order": {
+          "display_name": "Activation & Z-Order Mode",
+          "group": "Control Mode",
+          "description": "Window activation and Z-Order mode: Foreground (activate & focus), TopMost (pin on top), NoTopMost (unpin), Top (bring to top), Bottom (send to bottom)",
+          "presets": {
+            "Foreground": "Foreground (Activate & Focus)",
+            "TopMost": "TopMost (Pin Always on Top)",
+            "NoTopMost": "NoTopMost (Cancel Always on Top)",
+            "Top": "Top (Bring to Top)",
+            "Bottom": "Bottom (Send to Bottom)"
+          }
+        },
+        "timeout_ms": {
+          "display_name": "Timeout (ms)",
+          "group": "Timeout",
+          "description": "Maximum wait timeout in milliseconds to find or activate the target window (0 = try immediately)"
+        }
+      }
     },
     "CloseWindow": {
       "display_name": "Close Window (CloseWindow)",

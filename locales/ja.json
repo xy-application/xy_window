@@ -5,7 +5,45 @@
   "actions": {
     "ActiveWindow": {
       "display_name": "ウィンドウをアクティブ化 (ActiveWindow)",
-      "description": "指定したウィンドウを最前面に移動し、アクティブ状態に設定"
+      "description": "指定したウィンドウを最前面に復元・アクティブ化するか、Z-Orderの重なり順（TopMost、NoTopMost、Top、Bottom）を調整します",
+      "header_toolbar": {
+        "spy_window": {
+          "tooltip": "対象ウィンドウを検出（window に自動入力）"
+        }
+      },
+      "fields": {
+        "window": {
+          "display_name": "対象ウィンドウ",
+          "group": "対象ウィンドウ",
+          "description": "制御対象のウィンドウまたは参照（FindWindow の変数 @wnd_1 推奨。Foreground・Desktop 対応）",
+          "presets": {
+            "Foreground": "Foreground (現在のフォアグラウンドウィンドウ)",
+            "Desktop": "Desktop (デスクトップウィンドウ)"
+          },
+          "field_toolbar_actions": {
+            "spy_window": {
+              "tooltip": "対象ウィンドウを検出"
+            }
+          }
+        },
+        "order": {
+          "display_name": "アクティブ化・Z順モード",
+          "group": "制御モード",
+          "description": "ウィンドウのアクティブ化および Z-Order モード（Foreground、TopMost、NoTopMost、Top、Bottom）",
+          "presets": {
+            "Foreground": "Foreground (最前面にアクティブ化)",
+            "TopMost": "TopMost (常に最前面に固定)",
+            "NoTopMost": "NoTopMost (最前面固定を解除)",
+            "Top": "Top (最前面へ移動)",
+            "Bottom": "Bottom (最背面へ移動)"
+          }
+        },
+        "timeout_ms": {
+          "display_name": "タイムアウト (ミリ秒)",
+          "group": "タイムアウト設定",
+          "description": "対象ウィンドウの検索またはアクティブ化の最大待機時間（ミリ秒、0 は即時試行）"
+        }
+      }
     },
     "CloseWindow": {
       "display_name": "ウィンドウを閉じる (CloseWindow)",

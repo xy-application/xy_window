@@ -5,7 +5,45 @@
   "actions": {
     "ActiveWindow": {
       "display_name": "Fenster aktivieren (ActiveWindow)",
-      "description": "Bringt das Zielfenster in den Vordergrund und aktiviert es"
+      "description": "Bringt das Zielfenster in den Vordergrund oder passt seine Z-Order-Ebene an (TopMost, NoTopMost, Top, Bottom)",
+      "header_toolbar": {
+        "spy_window": {
+          "tooltip": "Zielfenster erfassen (füllt window automatisch aus)"
+        }
+      },
+      "fields": {
+        "window": {
+          "display_name": "Zielfenster",
+          "group": "Zielfenster",
+          "description": "Ziel-Fensterobjekt oder Referenz (empfohlen: Fenstervariable aus FindWindow wie @wnd_1; unterstützt Foreground, Desktop)",
+          "presets": {
+            "Foreground": "Foreground (Aktuelles Vordergrundfenster)",
+            "Desktop": "Desktop (System-Desktop-Fenster)"
+          },
+          "field_toolbar_actions": {
+            "spy_window": {
+              "tooltip": "Zielfenster erfassen"
+            }
+          }
+        },
+        "order": {
+          "display_name": "Aktivierungs- & Z-Order-Modus",
+          "group": "Steuerungsmodus",
+          "description": "Fensteraktivierung und Z-Order-Modus (Foreground, TopMost, NoTopMost, Top, Bottom)",
+          "presets": {
+            "Foreground": "Foreground (Aktivieren & fokussieren)",
+            "TopMost": "TopMost (Immer im Vordergrund anheften)",
+            "NoTopMost": "NoTopMost (Anheften aufheben)",
+            "Top": "Top (Nach ganz vorne bringen)",
+            "Bottom": "Bottom (Nach ganz hinten senden)"
+          }
+        },
+        "timeout_ms": {
+          "display_name": "Zeitlimit (ms)",
+          "group": "Zeitlimit",
+          "description": "Maximale Wartezeit in Millisekunden zum Finden oder Aktivieren des Zielfensters (0 = sofort versuchen)"
+        }
+      }
     },
     "CloseWindow": {
       "display_name": "Fenster schließen (CloseWindow)",

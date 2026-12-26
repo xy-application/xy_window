@@ -5,7 +5,45 @@
   "actions": {
     "ActiveWindow": {
       "display_name": "啟用視窗 (ActiveWindow)",
-      "description": "將指定視窗帶到前景並設為當前活動啟用狀態"
+      "description": "將指定視窗還原並帶到系統前景取得焦點，或調整其 Z-Order 層級關係（置頂 TopMost、取消置頂、移到頂層、移到底層）",
+      "header_toolbar": {
+        "spy_window": {
+          "tooltip": "偵測目標視窗（自動擷取並填入 window）"
+        }
+      },
+      "fields": {
+        "window": {
+          "display_name": "目標視窗",
+          "group": "視窗目標",
+          "description": "待控制的目標視窗物件或參考（建議傳入 FindWindow 產生的視窗變數，如 @wnd_1；支援 Foreground、Desktop）",
+          "presets": {
+            "Foreground": "Foreground (目前前景活動視窗)",
+            "Desktop": "Desktop (系統桌面視窗)"
+          },
+          "field_toolbar_actions": {
+            "spy_window": {
+              "tooltip": "偵測目標視窗"
+            }
+          }
+        },
+        "order": {
+          "display_name": "啟用與層級模式",
+          "group": "控制模式",
+          "description": "視窗啟用與 Z-Order 層級控制選項：Foreground (前景啟用)、TopMost (置頂常駐)、NoTopMost (取消置頂)、Top (移到頂層)、Bottom (移到底層)",
+          "presets": {
+            "Foreground": "Foreground (前景啟用取得焦點)",
+            "TopMost": "TopMost (置頂常駐懸浮)",
+            "NoTopMost": "NoTopMost (取消置頂)",
+            "Top": "Top (移到頂層)",
+            "Bottom": "Bottom (移到底層)"
+          }
+        },
+        "timeout_ms": {
+          "display_name": "逾時時間 (毫秒)",
+          "group": "逾時設定",
+          "description": "搜尋或啟用目標視窗的最長等待逾時時間（毫秒，0 表示立即嘗試）"
+        }
+      }
     },
     "CloseWindow": {
       "display_name": "關閉視窗 (CloseWindow)",

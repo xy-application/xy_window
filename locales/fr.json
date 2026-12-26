@@ -5,7 +5,45 @@
   "actions": {
     "ActiveWindow": {
       "display_name": "Activer la fenêtre (ActiveWindow)",
-      "description": "Affiche la fenêtre cible au premier plan et la rend active"
+      "description": "Affiche la fenêtre cible au premier plan ou ajuste sa position Z-Order (TopMost, NoTopMost, Top, Bottom)",
+      "header_toolbar": {
+        "spy_window": {
+          "tooltip": "Espionner la fenêtre cible (remplit automatiquement window)"
+        }
+      },
+      "fields": {
+        "window": {
+          "display_name": "Fenêtre cible",
+          "group": "Fenêtre cible",
+          "description": "Objet ou référence de fenêtre cible (recommandé : variable issue de FindWindow telle que @wnd_1 ; prend en charge Foreground, Desktop)",
+          "presets": {
+            "Foreground": "Foreground (Fenêtre active au premier plan)",
+            "Desktop": "Desktop (Fenêtre du bureau système)"
+          },
+          "field_toolbar_actions": {
+            "spy_window": {
+              "tooltip": "Espionner la fenêtre cible"
+            }
+          }
+        },
+        "order": {
+          "display_name": "Mode d'activation et Z-Order",
+          "group": "Mode de contrôle",
+          "description": "Options d'activation et d'ordre Z : Foreground, TopMost, NoTopMost, Top, Bottom",
+          "presets": {
+            "Foreground": "Foreground (Activer et donner le focus)",
+            "TopMost": "TopMost (Épingler toujours au premier plan)",
+            "NoTopMost": "NoTopMost (Annuler l'épinglage)",
+            "Top": "Top (Placer au sommet)",
+            "Bottom": "Bottom (Placer en arrière-plan)"
+          }
+        },
+        "timeout_ms": {
+          "display_name": "Délai d'attente (ms)",
+          "group": "Délai d'attente",
+          "description": "Délai d'attente maximal en millisecondes pour trouver ou activer la fenêtre cible (0 = essai immédiat)"
+        }
+      }
     },
     "CloseWindow": {
       "display_name": "Fermer la fenêtre (CloseWindow)",

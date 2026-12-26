@@ -5,7 +5,45 @@
   "actions": {
     "ActiveWindow": {
       "display_name": "창 활성화 (ActiveWindow)",
-      "description": "지정된 창을 전면으로 가져와 현재 활성 상태로 설정"
+      "description": "지정된 창을 복원하고 전면으로 활성화하거나 Z-Order 계층 위치(TopMost, NoTopMost, Top, Bottom)를 조정합니다",
+      "header_toolbar": {
+        "spy_window": {
+          "tooltip": "대상 창 탐색 (window 자동 입력)"
+        }
+      },
+      "fields": {
+        "window": {
+          "display_name": "대상 창",
+          "group": "대상 창",
+          "description": "제어할 대상 창 객체 또는 참조 (FindWindow 변수 @wnd_1 권장; Foreground, Desktop 지원)",
+          "presets": {
+            "Foreground": "Foreground (현재 활성 창)",
+            "Desktop": "Desktop (시스템 바탕화면 창)"
+          },
+          "field_toolbar_actions": {
+            "spy_window": {
+              "tooltip": "대상 창 탐색"
+            }
+          }
+        },
+        "order": {
+          "display_name": "활성화 및 Z-Order 모드",
+          "group": "제어 모드",
+          "description": "창 활성화 및 Z-Order 제어 옵션 (Foreground, TopMost, NoTopMost, Top, Bottom)",
+          "presets": {
+            "Foreground": "Foreground (전면 활성화 및 포커스)",
+            "TopMost": "TopMost (항상 위 고정)",
+            "NoTopMost": "NoTopMost (항상 위 해제)",
+            "Top": "Top (맨 앞으로 이동)",
+            "Bottom": "Bottom (맨 뒤로 이동)"
+          }
+        },
+        "timeout_ms": {
+          "display_name": "시간 초과 (ms)",
+          "group": "시간 초과 설정",
+          "description": "대상 창을 찾거나 활성화하는 최대 대기 시간 (밀리초, 0 = 즉시 시도)"
+        }
+      }
     },
     "CloseWindow": {
       "display_name": "창 닫기 (CloseWindow)",

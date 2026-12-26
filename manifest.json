@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_window",
   "name": "桌面窗口管理 (Desktop Window Management)",
-  "version": "0.56.0",
+  "version": "0.57.0",
   "group": "Window",
   "group_icon": "🪟",
   "description": "提供桌面软件窗口的查找与等待、状态与几何、属性与探测以及生命周期控制等全方位原生窗口自动化能力。",
@@ -1141,6 +1141,22 @@
         "activate_window",
         "set_foreground"
       ],
+      "header_toolbar": [
+        {
+          "id": "spy_window",
+          "label": "",
+          "icon": "🎯",
+          "tooltip": "探测目标窗口（自动提取并填写 window）",
+          "window_policy": {
+            "hide_main_window": true,
+            "ignore_global_hide_setting": true
+          },
+          "execution": {
+            "kind": "host_tool",
+            "tool": "window_spy"
+          }
+        }
+      ],
       "fields": [
         {
           "name": "window",
@@ -1153,6 +1169,23 @@
           "presets": [
             "Foreground",
             "Desktop"
+          ],
+          "field_toolbar_actions": [
+            {
+              "id": "spy_window",
+              "icon": "🎯",
+              "label": "",
+              "tooltip": "探测目标窗口",
+              "enabled": true,
+              "window_policy": {
+                "hide_main_window": true,
+                "ignore_global_hide_setting": true
+              },
+              "execution": {
+                "kind": "host_tool",
+                "tool": "window_spy"
+              }
+            }
           ],
           "description": "待控制的目标窗口对象或引用（推荐传入由 FindWindow 产生的窗口变量，如 @wnd_1；支持 Foreground、Desktop） (变量名: window)"
         },
