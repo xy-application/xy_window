@@ -104,6 +104,14 @@
     "WindowAncestor": {
       "display_name": "Übergeordnetes Fenster abrufen (WindowAncestor)",
       "description": "Ermittelt das übergeordnete Fenster des Zielfensters"
+    },
+    "ShowOverlayPanel": {
+      "display_name": "Show Overlay Panel (ShowOverlayPanel)",
+      "description": "Display a 4-section floating overlay panel without stealing foreground focus"
+    },
+    "CloseOverlayPanel": {
+      "display_name": "Close Overlay Panel (CloseOverlayPanel)",
+      "description": "Close an active floating overlay panel by window_id or 'all'"
     }
   }
 }

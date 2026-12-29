@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_window",
   "name": "桌面窗口管理 (Desktop Window Management)",
-  "version": "0.57.0",
+  "version": "0.57.1",
   "group": "Window",
   "group_icon": "🪟",
   "description": "提供桌面软件窗口的查找与等待、状态与几何、属性与探测以及生命周期控制等全方位原生窗口自动化能力。",
@@ -1340,6 +1340,299 @@
         "关闭当前窗口",
         "ウィンドウ閉じる",
         "창 닫기"
+      ]
+    },
+    {
+      "tag": "ShowOverlayPanel",
+      "display_name": "显示通用浮窗面板",
+      "icon": "🪧",
+      "platforms": "Cross-Platform",
+      "description": "在光标处、屏幕居中或绑定窗口旁显示不抢焦点的四段式通用浮窗面板（顶部标题/图片、可勾选范围控件、数据表格、操作按钮），支持同 window_id 零闪烁原地刷新与同步等待回传 OverlayResult",
+      "keywords": [
+        "浮窗",
+        "悬浮窗",
+        "游戏浮窗",
+        "查价浮窗",
+        "面板",
+        "overlay",
+        "panel",
+        "hud",
+        "tooltip",
+        "ShowOverlayPanel",
+        "show_overlay_panel"
+      ],
+      "header_toolbar": [
+        {
+          "id": "spy_window",
+          "label": "",
+          "icon": "🎯",
+          "tooltip": "探测绑定目标窗口（自动填写 target_window）",
+          "window_policy": {
+            "hide_main_window": true,
+            "ignore_global_hide_setting": true
+          },
+          "execution": {
+            "kind": "host_tool",
+            "tool": "window_spy"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "window_id",
+          "display_name": "浮窗标识",
+          "intrinsic_type": "String",
+          "required": false,
+          "group": "窗口与定位",
+          "default_type": "String",
+          "default_value": "default",
+          "presets": [
+            "default",
+            "poe2_pc",
+            "hud_panel"
+          ],
+          "description": "逻辑浮窗实例标识；相同 window_id 再次调用时原地刷新而不闪烁，支持多个不同 window_id 并存 (变量名: window_id)"
+        },
+        {
+          "name": "interaction_mode",
+          "display_name": "交互模式",
+          "intrinsic_type": "Enum",
+          "enum_type": "OverlayInteractionMode",
+          "required": false,
+          "group": "交互控制",
+          "default_type": "Enum",
+          "default_value": "wait",
+          "presets": [
+            "wait",
+            "passive"
+          ],
+          "description": "交互等待模式：wait (阻塞等待按钮点击/关闭/超时后返回 OverlayResult), passive (非阻塞刷新并立即返回) (变量名: interaction_mode)"
+        },
+        {
+          "name": "anchor",
+          "display_name": "定位锚点",
+          "intrinsic_type": "Enum",
+          "enum_type": "OverlayAnchorMode",
+          "required": false,
+          "group": "窗口与定位",
+          "default_type": "Enum",
+          "default_value": "cursor",
+          "presets": [
+            "cursor",
+            "center",
+            "attach_window"
+          ],
+          "description": "初始定位策略：cursor (鼠标光标旁防边缘溢出), center (屏幕居中), attach_window (吸附绑定窗口) 或 x,y 坐标 (变量名: anchor)"
+        },
+        {
+          "name": "target_window",
+          "display_name": "绑定目标窗口",
+          "intrinsic_type": "String",
+          "required": false,
+          "group": "窗口与定位",
+          "default_type": "String",
+          "default_value": "",
+          "presets": [
+            "",
+            "Foreground"
+          ],
+          "description": "可选绑定的目标软件/游戏窗口标题或变量引用（切后台自动隐藏或关闭，切回前台自动恢复） (变量名: target_window)"
+        },
+        {
+          "name": "width",
+          "display_name": "面板宽度",
+          "intrinsic_type": "Integer",
+          "required": false,
+          "group": "窗口与定位",
+          "default_type": "Number",
+          "default_value": "380",
+          "presets": [
+            "320",
+            "380",
+            "460",
+            "560"
+          ],
+          "description": "浮窗逻辑像素宽度（默认 380，有效范围 200 ~ 1200） (变量名: width)"
+        },
+        {
+          "name": "click_through",
+          "display_name": "鼠标穿透",
+          "intrinsic_type": "Boolean",
+          "required": false,
+          "group": "交互控制",
+          "is_advanced": true,
+          "default_type": "Boolean",
+          "default_value": "false",
+          "presets": [
+            "false",
+            "true"
+          ],
+          "description": "开启后鼠标点击直接穿透至底层游戏/应用（建议配合 passive 模式或设置 timeout_ms 使用） (变量名: click_through)"
+        },
+        {
+          "name": "close_on_blur",
+          "display_name": "目标切后台即关闭",
+          "intrinsic_type": "Boolean",
+          "required": false,
+          "group": "交互控制",
+          "is_advanced": true,
+          "default_type": "Boolean",
+          "default_value": "false",
+          "presets": [
+            "false",
+            "true"
+          ],
+          "description": "当绑定的 target_window 失去前台焦点时立即关闭浮窗（false 时仅自动暂隐并在切回时恢复） (变量名: close_on_blur)"
+        },
+        {
+          "name": "timeout_ms",
+          "display_name": "超时时间 (毫秒)",
+          "intrinsic_type": "Integer",
+          "required": false,
+          "group": "交互控制",
+          "is_advanced": true,
+          "default_type": "Number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "5000",
+            "15000",
+            "30000"
+          ],
+          "description": "最长停留/等待毫秒数（0 表示不超时；超时自动关闭浮窗并返回 timed_out = true） (变量名: timeout_ms)"
+        },
+        {
+          "name": "title",
+          "display_name": "标题",
+          "intrinsic_type": "String",
+          "required": false,
+          "group": "顶部标题区",
+          "default_type": "String",
+          "default_value": "",
+          "presets": [],
+          "description": "第一段顶部主标题文本（标题、副标题、图片均为空时自动折叠顶部区块） (变量名: title)"
+        },
+        {
+          "name": "subtitle",
+          "display_name": "副标题",
+          "intrinsic_type": "String",
+          "required": false,
+          "group": "顶部标题区",
+          "default_type": "String",
+          "default_value": "",
+          "presets": [],
+          "description": "第一段副标题/摘要文本 (变量名: subtitle)"
+        },
+        {
+          "name": "image",
+          "display_name": "预览图片",
+          "intrinsic_type": "String",
+          "required": false,
+          "group": "顶部标题区",
+          "default_type": "String",
+          "default_value": "",
+          "presets": [],
+          "description": "第一段缩略图，支持本地文件路径、Base64 Data URI 或前置截图变量引用（如 ${capture_1}） (变量名: image)"
+        },
+        {
+          "name": "controls",
+          "display_name": "交互控件 JSON",
+          "intrinsic_type": "String",
+          "required": false,
+          "group": "交互控件区",
+          "default_type": "String",
+          "default_value": "",
+          "presets": [],
+          "description": "第二段筛选控件 JSON 数组字符串（如 [{\"id\":\"mod_1\",\"label\":\"+155% 物理伤害\",\"checked\":true,\"min\":140}]），留空隐藏 (变量名: controls)"
+        },
+        {
+          "name": "columns",
+          "display_name": "表格列头",
+          "intrinsic_type": "String",
+          "required": false,
+          "group": "数据表格区",
+          "default_type": "String",
+          "default_value": "",
+          "presets": [],
+          "description": "第三段表头列表，支持逗号分隔文本（如 价格,时间,状态）或 JSON 数组 (变量名: columns)"
+        },
+        {
+          "name": "rows",
+          "display_name": "表格数据行",
+          "intrinsic_type": "String",
+          "required": false,
+          "group": "数据表格区",
+          "default_type": "String",
+          "default_value": "",
+          "presets": [],
+          "description": "第三段二维表格行数据（二维 JSON 数组或多行逗号分隔文本，单元格支持颜色染色与徽标），留空隐藏 (变量名: rows)"
+        },
+        {
+          "name": "buttons",
+          "display_name": "底部操作按钮",
+          "intrinsic_type": "String",
+          "required": false,
+          "group": "底部按钮区",
+          "default_type": "String",
+          "default_value": "",
+          "presets": [
+            "确定,取消",
+            "按勾选重查,打开官方市集,关闭"
+          ],
+          "description": "第四段按钮栏，支持逗号分隔简写（如 按勾选重查,打开官方市集,关闭）或 JSON 按钮数组 (变量名: buttons)"
+        }
+      ],
+      "output_type": "OverlayResult",
+      "aliases": [
+        "显示通用浮窗面板",
+        "顯示通用浮窗面板",
+        "显示悬浮窗",
+        "Show Overlay Panel",
+        "Display Floating Overlay",
+        "Interactive Overlay Panel",
+        "HUD Overlay Panel"
+      ]
+    },
+    {
+      "tag": "CloseOverlayPanel",
+      "display_name": "关闭通用浮窗面板",
+      "icon": "✖️",
+      "platforms": "Cross-Platform",
+      "description": "显式关闭指定 window_id 的通用浮窗面板，或传入 all 关闭当前全部活动通用浮窗",
+      "keywords": [
+        "关闭浮窗",
+        "隐藏浮窗",
+        "清理浮窗",
+        "关闭悬浮窗",
+        "CloseOverlayPanel",
+        "close_overlay_panel",
+        "hide_overlay"
+      ],
+      "fields": [
+        {
+          "name": "window_id",
+          "display_name": "浮窗标识",
+          "intrinsic_type": "String",
+          "required": false,
+          "group": "浮窗目标",
+          "default_type": "String",
+          "default_value": "default",
+          "presets": [
+            "default",
+            "all",
+            "poe2_pc"
+          ],
+          "description": "待关闭的浮窗 window_id（填 all 关闭全部活动浮窗） (变量名: window_id)"
+        }
+      ],
+      "output_type": "Bool",
+      "aliases": [
+        "关闭通用浮窗面板",
+        "關閉通用浮窗面板",
+        "关闭浮窗",
+        "Close Overlay Panel",
+        "Hide Overlay Panel",
+        "Dismiss Floating Overlay"
       ]
     }
   ]

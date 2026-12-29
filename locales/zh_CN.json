@@ -108,6 +108,19 @@
     "WaitWindow": {
       "display_name": "等待窗口状态 (WaitWindow)",
       "description": "等待目标窗口出现 (Appears)、消失 (Disappears) 或被激活为前台 (Active)"
+    },
+    "ShowOverlayPanel": {
+      "display_name": "显示通用浮窗面板 (ShowOverlayPanel)",
+      "description": "显示不抢焦点的四段式通用浮窗面板（标题/图片、勾选范围控件、数据表格、操作按钮），支持原地零闪烁刷新与同步等待回传",
+      "header_toolbar": {
+        "spy_window": {
+          "tooltip": "探测绑定目标窗口（自动填写 target_window）"
+        }
+      }
+    },
+    "CloseOverlayPanel": {
+      "display_name": "关闭通用浮窗面板 (CloseOverlayPanel)",
+      "description": "关闭指定 window_id 的通用浮窗面板，或传入 all 关闭全部活动浮窗"
     }
   }
 }

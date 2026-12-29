@@ -104,6 +104,14 @@
     "WindowAncestor": {
       "display_name": "親/祖先ウィンドウを取得 (WindowAncestor)",
       "description": "子ウィンドウの親ウィンドウまたはルート所有者ウィンドウを取得"
+    },
+    "ShowOverlayPanel": {
+      "display_name": "Show Overlay Panel (ShowOverlayPanel)",
+      "description": "Display a 4-section floating overlay panel without stealing foreground focus"
+    },
+    "CloseOverlayPanel": {
+      "display_name": "Close Overlay Panel (CloseOverlayPanel)",
+      "description": "Close an active floating overlay panel by window_id or 'all'"
     }
   }
 }

@@ -104,6 +104,14 @@
     "WindowAncestor": {
       "display_name": "Obtenir la fenêtre parente (WindowAncestor)",
       "description": "Obtient la fenêtre parente de la fenêtre enfant cible"
+    },
+    "ShowOverlayPanel": {
+      "display_name": "Show Overlay Panel (ShowOverlayPanel)",
+      "description": "Display a 4-section floating overlay panel without stealing foreground focus"
+    },
+    "CloseOverlayPanel": {
+      "display_name": "Close Overlay Panel (CloseOverlayPanel)",
+      "description": "Close an active floating overlay panel by window_id or 'all'"
     }
   }
 }

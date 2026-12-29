@@ -104,6 +104,19 @@
     "WindowAncestor": {
       "display_name": "取得父級/祖先視窗 (WindowAncestor)",
       "description": "取得當前子視窗所屬的上層父視窗或主程式視窗"
+    },
+    "ShowOverlayPanel": {
+      "display_name": "顯示通用浮窗面板 (ShowOverlayPanel)",
+      "description": "顯示不搶焦點的四段式通用浮窗面板（標題/圖片、勾選範圍控制項、資料表格、操作按鈕），支援原地零閃爍重新整理與同步等待回傳",
+      "header_toolbar": {
+        "spy_window": {
+          "tooltip": "探測綁定目標視窗（自動填寫 target_window）"
+        }
+      }
+    },
+    "CloseOverlayPanel": {
+      "display_name": "關閉通用浮窗面板 (CloseOverlayPanel)",
+      "description": "關閉指定 window_id 的通用浮窗面板，或傳入 all 關閉全部活動浮窗"
     }
   }
 }

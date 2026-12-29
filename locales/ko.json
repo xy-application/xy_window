@@ -104,6 +104,14 @@
     "WindowAncestor": {
       "display_name": "상위/조상 창 가져오기 (WindowAncestor)",
       "description": "하위 창의 상위 창 또는 루트 소유자 창 가져오기"
+    },
+    "ShowOverlayPanel": {
+      "display_name": "Show Overlay Panel (ShowOverlayPanel)",
+      "description": "Display a 4-section floating overlay panel without stealing foreground focus"
+    },
+    "CloseOverlayPanel": {
+      "display_name": "Close Overlay Panel (CloseOverlayPanel)",
+      "description": "Close an active floating overlay panel by window_id or 'all'"
     }
   }
 }

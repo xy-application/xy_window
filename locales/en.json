@@ -108,6 +108,116 @@
     "WaitWindow": {
       "display_name": "Wait Window State (WaitWindow)",
       "description": "Wait until target window appears, disappears, or becomes active foreground"
+    },
+    "ShowOverlayPanel": {
+      "display_name": "Show Overlay Panel (ShowOverlayPanel)",
+      "description": "Display a non-focus-stealing 4-section floating overlay panel (header, controls, data table, action buttons) with in-place updates and typed OverlayResult return",
+      "header_toolbar": {
+        "spy_window": {
+          "tooltip": "Spy target window (auto-fills target_window)"
+        }
+      },
+      "fields": {
+        "window_id": {
+          "display_name": "Overlay ID",
+          "group": "Window & Placement",
+          "description": "Logical overlay panel ID; reusing the same ID refreshes in place without flicker"
+        },
+        "interaction_mode": {
+          "display_name": "Interaction Mode",
+          "group": "Interaction Control",
+          "description": "wait (block until user action/close/timeout) or passive (non-blocking display)",
+          "presets": {
+            "wait": "wait (Blocking Interaction)",
+            "passive": "passive (Non-Blocking Display)"
+          }
+        },
+        "anchor": {
+          "display_name": "Placement Anchor",
+          "group": "Window & Placement",
+          "description": "cursor, center, attach_window, or x,y coordinates",
+          "presets": {
+            "cursor": "cursor (Near Mouse Cursor)",
+            "center": "center (Screen Center)",
+            "attach_window": "attach_window (Dock to Target Window)"
+          }
+        },
+        "target_window": {
+          "display_name": "Target Window",
+          "group": "Window & Placement",
+          "description": "Optional bound target window title or reference for focus auto-hide/close"
+        },
+        "width": {
+          "display_name": "Panel Width",
+          "group": "Window & Placement",
+          "description": "Logical panel width in pixels (default 380, clamped 200..1200)"
+        },
+        "click_through": {
+          "display_name": "Click Through",
+          "group": "Interaction Control",
+          "description": "Pass mouse events directly to the underlying window"
+        },
+        "close_on_blur": {
+          "display_name": "Close on Target Blur",
+          "group": "Interaction Control",
+          "description": "Close panel immediately when target_window loses foreground focus"
+        },
+        "timeout_ms": {
+          "display_name": "Timeout (ms)",
+          "group": "Interaction Control",
+          "description": "Auto-close timeout in milliseconds (0 = no timeout)"
+        },
+        "title": {
+          "display_name": "Title",
+          "group": "Header Section",
+          "description": "Primary header title text"
+        },
+        "subtitle": {
+          "display_name": "Subtitle",
+          "group": "Header Section",
+          "description": "Secondary header subtitle text"
+        },
+        "image": {
+          "display_name": "Preview Image",
+          "group": "Header Section",
+          "description": "Image file path, Base64 data URI, or upstream Image variable"
+        },
+        "controls": {
+          "display_name": "Controls JSON",
+          "group": "Controls Section",
+          "description": "JSON array of interactive checkbox/range controls"
+        },
+        "columns": {
+          "display_name": "Table Columns",
+          "group": "Table Section",
+          "description": "Comma-separated column headers or JSON array"
+        },
+        "rows": {
+          "display_name": "Table Rows",
+          "group": "Table Section",
+          "description": "2D JSON array or newline-separated table rows"
+        },
+        "buttons": {
+          "display_name": "Action Buttons",
+          "group": "Buttons Section",
+          "description": "Comma-separated button labels or JSON array",
+          "presets": {
+            "确定,取消": "OK, Cancel",
+            "按勾选重查,打开官方市集,关闭": "Re-search, Open Trade, Close"
+          }
+        }
+      }
+    },
+    "CloseOverlayPanel": {
+      "display_name": "Close Overlay Panel (CloseOverlayPanel)",
+      "description": "Explicitly close a specific overlay panel by window_id, or pass 'all' to close every active overlay panel",
+      "fields": {
+        "window_id": {
+          "display_name": "Overlay ID",
+          "group": "Overlay Target",
+          "description": "Target overlay window_id to close ('all' closes every active panel)"
+        }
+      }
     }
   }
 }
